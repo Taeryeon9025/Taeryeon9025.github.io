@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taeryeon – Quantum Mechanics, Engineering Mathematics &amp; Mathematical Physics</title>
+  <meta name="description" content="Official author website of Taeryeon (Taeryeon Kim). Zero-skipped-step textbooks in Quantum Mechanics, Engineering Mathematics, and Mathematical Physics." />
+  <link rel="canonical" href="https://taeryeon9025.github.io/" />
+
+  <!-- Google Knowledge Graph & SEO: Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://taeryeon9025.github.io/#author",
+        "name": "Taeryeon",
+        "alternateName": ["Taeryeon Kim", "TROSE9025"],
+        "url": "https://taeryeon9025.github.io/",
+        "jobTitle": "Author & Mathematics Educator",
+        "description": "Author of zero-skipped-step textbooks in Quantum Mechanics, Engineering Mathematics, and Mathematical Physics.",
+        "knowsAbout": [
+          "Quantum Mechanics",
+          "Engineering Mathematics",
+          "Mathematical Physics",
+          "Linear Algebra",
+          "Schrödinger Equation",
+          "Special Functions"
+        ],
+        "sameAs": [
+          "https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23",
+          "https://www.reddit.com/user/TROSE9025/",
+          "https://www.instagram.com/trose.quantum/",
+          "https://www.threads.net/@trose.quantum"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://taeryeon9025.github.io/#website",
+        "url": "https://taeryeon9025.github.io/",
+        "name": "Taeryeon Official Author Website",
+        "publisher": {
+          "@id": "https://taeryeon9025.github.io/#author"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #0f1115;
+      --bg-card: #171a21;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --vermilion: #F54900;
+      --amber: #FFC34D;
+      --border: #262b36;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--vermilion);
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .accent-bar {
+      width: 64px;
+      height: 4px;
+      margin: 0 auto 24px;
+      background: linear-gradient(90deg, var(--vermilion), var(--amber));
+      border-radius: 2px;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--vermilion);
+      color: #ffffff;
+      border: 1px solid var(--amber);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--amber);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .channel-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .channel-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: block;
+    }
+
+    .channel-card:hover {
+      border-color: var(--vermilion);
+      text-decoration: none;
+    }
+
+    .channel-name {
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .channel-handle {
+      font-size: 0.9rem;
+      color: var(--amber);
+    }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">Official Author Hub</div>
+      <h1>Taeryeon</h1>
+      <div class="accent-bar"></div>
+      <p class="subtitle">
+        Author of zero-skipped-step textbooks in <strong>Quantum Mechanics</strong>,
+        <strong>Engineering Mathematics</strong>, and <strong>Mathematical Physics</strong>.
+        Clear derivations, explicit physical interpretations, and precision mathematical notation.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">
+          View All Books on Amazon
+        </a>
+        <a class="btn btn-secondary" href="#channels">
+          Official Channels
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="books">
+      <div class="container">
+        <h2>Featured Textbook Series</h2>
+        <p class="section-desc">
+          Step-by-step derivations designed for physics, engineering, and mathematics students worldwide.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <span class="card-tag">Linear Algebra &amp; QM</span>
+            <h3>Dirac's Linear Algebra for QM</h3>
+            <p>Hilbert spaces, bra-ket notation, eigenvalue problems, and operator algebra derived without skipped steps.</p>
+            <a href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">Explore on Amazon &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">Quantum Mechanics</span>
+            <h3>Schrödinger Eq. in QM (Vol. 1 &amp; 2)</h3>
+            <p>Comprehensive step-by-step solutions to wave mechanics, potential wells, harmonic oscillators, and bound states.</p>
+            <a href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">Explore on Amazon &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">Core Foundations</span>
+            <h3>Hydrogen Atom &amp; Angular Momentum</h3>
+            <p>Full derivations of ladder operators, spherical harmonics, Clebsch-Gordan coefficients, and atomic orbitals.</p>
+            <a href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">Explore on Amazon &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels">
+      <div class="container">
+        <h2>Official Channels</h2>
+        <p class="section-desc">
+          Follow step-by-step derivation excerpts, visual study notes, and new textbook releases.
+        </p>
+        <div class="channel-list">
+          <a class="channel-card" href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">
+            <span class="channel-name">Amazon Author Page</span>
+            <span class="channel-handle">Taeryeon Kim Catalog</span>
+          </a>
+          <a class="channel-card" href="https://www.reddit.com/user/TROSE9025/" target="_blank" rel="noopener">
+            <span class="channel-name">Reddit</span>
+            <span class="channel-handle">u/TROSE9025</span>
+          </a>
+          <a class="channel-card" href="https://www.instagram.com/trose.quantum/" target="_blank" rel="noopener">
+            <span class="channel-name">Instagram</span>
+            <span class="channel-handle">@trose.quantum</span>
+          </a>
+          <a class="channel-card" href="https://www.threads.net/@trose.quantum" target="_blank" rel="noopener">
+            <span class="channel-name">Threads</span>
+            <span class="channel-handle">@trose.quantum</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Errata &amp; Reader Inquiries</h2>
+        <p class="section-desc">
+          For textbook errata, academic inquiries, or reader questions, please reach out via email:
+          <a href="mailto:ksaeloi@gmail.com">ksaeloi@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Taeryeon. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
