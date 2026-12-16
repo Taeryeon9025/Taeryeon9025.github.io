@@ -40,9 +40,61 @@
         "@id": "https://taeryeon9025.github.io/#website",
         "url": "https://taeryeon9025.github.io/",
         "name": "Taeryeon Official Author Website",
-        "publisher": {
-          "@id": "https://taeryeon9025.github.io/#author"
-        }
+        "publisher": { "@id": "https://taeryeon9025.github.io/#author" }
+      },
+      {
+        "@type": "Book",
+        "name": "Basic Quantum Mechanics Volume I: Foundations of Wave Mechanics and Statistical Interpretation",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0H6V5YD6Z"
+      },
+      {
+        "@type": "Book",
+        "name": "Basic Quantum Mechanics Volume II: Linear Algebraic Foundations of State Vectors and Operators",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0H8K2GNFX"
+      },
+      {
+        "@type": "Book",
+        "name": "Basic Quantum Mechanics Volume III: Commutator Algebra and Symmetries of Quantum Systems",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0H7Z4WXNW"
+      },
+      {
+        "@type": "Book",
+        "name": "Basic Quantum Mechanics Volume IV: Matrix Mechanics and the Analytic Schrödinger Equation",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0HFFHL4NH"
+      },
+      {
+        "@type": "Book",
+        "name": "Angular Momentum and Spin in Quantum Mechanics Volume I: Foundations of Operator Algebra and Mathematical Physics",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0H2CXZ4RN"
+      },
+      {
+        "@type": "Book",
+        "name": "Angular Momentum and Spin in Quantum Mechanics Volume II: A Rigorous Approach through Extensive Worked Examples",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0H4QBH2Y5"
+      },
+      {
+        "@type": "Book",
+        "name": "The Hydrogen Atom in Quantum Mechanics Volume I: From Sturm-Liouville Theory to Legendre Polynomials",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0HJT5DVN8"
+      },
+      {
+        "@type": "Book",
+        "name": "The Hydrogen Atom in Quantum Mechanics Volume II: From Bessel Functions to Associated Laguerre Polynomials",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0H2B35KL1"
+      },
+      {
+        "@type": "Book",
+        "name": "The Hydrogen Atom in Quantum Mechanics Volume III: From the Radial Equation to SO(4) Algebraic Structure",
+        "author": { "@id": "https://taeryeon9025.github.io/#author" },
+        "url": "https://www.amazon.com/dp/B0HV89GRDF"
       }
     ]
   }
@@ -82,7 +134,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -126,7 +178,7 @@
     .subtitle {
       font-size: 1.15rem;
       color: var(--text-muted);
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto 32px;
     }
 
@@ -175,28 +227,52 @@
     }
 
     h2 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: #ffffff;
     }
 
     .section-desc {
       color: var(--text-muted);
-      margin-bottom: 28px;
+      margin-bottom: 36px;
+    }
+
+    .series-block {
+      margin-bottom: 44px;
+    }
+
+    .series-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .series-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 3px solid var(--vermilion);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
 
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      border-color: var(--vermilion);
     }
 
     .card-tag {
@@ -209,21 +285,37 @@
       display: block;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
+    .card h4 {
+      font-size: 1.05rem;
+      line-height: 1.45;
+      margin-bottom: 16px;
       color: #ffffff;
     }
 
-    .card p {
+    .card-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--amber);
+      display: inline-block;
+    }
+
+    .upcoming-box {
+      margin-top: 36px;
+      background-color: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+    }
+
+    .upcoming-box strong {
+      color: #ffffff;
     }
 
     .channel-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
     }
 
@@ -286,29 +378,97 @@
   <main>
     <section id="books">
       <div class="container">
-        <h2>Featured Textbook Series</h2>
+        <h2>Published Textbook Catalog</h2>
         <p class="section-desc">
           Step-by-step derivations designed for physics, engineering, and mathematics students worldwide.
         </p>
-        <div class="grid">
-          <div class="card">
-            <span class="card-tag">Linear Algebra &amp; QM</span>
-            <h3>Dirac's Linear Algebra for QM</h3>
-            <p>Hilbert spaces, bra-ket notation, eigenvalue problems, and operator algebra derived without skipped steps.</p>
-            <a href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">Explore on Amazon &rarr;</a>
+
+        <!-- Series 1: Basic Quantum Mechanics (4 Volumes) -->
+        <div class="series-block">
+          <h3 class="series-title">Basic Quantum Mechanics Series (Vol. I – IV)</h3>
+          <div class="grid">
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume I</span>
+                <h4>Basic Quantum Mechanics Volume I: Foundations of Wave Mechanics and Statistical Interpretation</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0H6V5YD6Z" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume II</span>
+                <h4>Basic Quantum Mechanics Volume II: Linear Algebraic Foundations of State Vectors and Operators</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0H8K2GNFX" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume III</span>
+                <h4>Basic Quantum Mechanics Volume III: Commutator Algebra and Symmetries of Quantum Systems</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0H7Z4WXNW" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume IV</span>
+                <h4>Basic Quantum Mechanics Volume IV: Matrix Mechanics and the Analytic Schrödinger Equation</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0HFFHL4NH" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
           </div>
-          <div class="card">
-            <span class="card-tag">Quantum Mechanics</span>
-            <h3>Schrödinger Eq. in QM (Vol. 1 &amp; 2)</h3>
-            <p>Comprehensive step-by-step solutions to wave mechanics, potential wells, harmonic oscillators, and bound states.</p>
-            <a href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">Explore on Amazon &rarr;</a>
+        </div>
+
+        <!-- Series 2: Angular Momentum and Spin (2 Volumes) -->
+        <div class="series-block">
+          <h3 class="series-title">Angular Momentum and Spin in Quantum Mechanics (Vol. I – II)</h3>
+          <div class="grid">
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume I</span>
+                <h4>Angular Momentum and Spin in Quantum Mechanics Volume I: Foundations of Operator Algebra and Mathematical Physics</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0H2CXZ4RN" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume II</span>
+                <h4>Angular Momentum and Spin in Quantum Mechanics Volume II: A Rigorous Approach through Extensive Worked Examples</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0H4QBH2Y5" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
           </div>
-          <div class="card">
-            <span class="card-tag">Core Foundations</span>
-            <h3>Hydrogen Atom &amp; Angular Momentum</h3>
-            <p>Full derivations of ladder operators, spherical harmonics, Clebsch-Gordan coefficients, and atomic orbitals.</p>
-            <a href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">Explore on Amazon &rarr;</a>
+        </div>
+
+        <!-- Series 3: The Hydrogen Atom (3 Volumes) -->
+        <div class="series-block">
+          <h3 class="series-title">The Hydrogen Atom in Quantum Mechanics (Vol. I – III)</h3>
+          <div class="grid">
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume I</span>
+                <h4>The Hydrogen Atom in Quantum Mechanics Volume I: From Sturm-Liouville Theory to Legendre Polynomials</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0HJT5DVN8" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume II</span>
+                <h4>The Hydrogen Atom in Quantum Mechanics Volume II: From Bessel Functions to Associated Laguerre Polynomials</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0H2B35KL1" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
+            <div class="card">
+              <div>
+                <span class="card-tag">Volume III</span>
+                <h4>The Hydrogen Atom in Quantum Mechanics Volume III: From the Radial Equation to SO(4) Algebraic Structure</h4>
+              </div>
+              <a class="card-link" href="https://www.amazon.com/dp/B0HV89GRDF" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+            </div>
           </div>
+        </div>
+
+        <div class="upcoming-box">
+          <strong>Upcoming Revised Editions:</strong> <em>Dirac's Linear Algebra for QM</em> &amp; <em>Schrödinger Equation in Quantum Mechanics (Vol. I – III)</em> are currently undergoing expanded updates with 600 DPI mathematical visualizations and will be listed here upon release.
         </div>
       </div>
     </section>
