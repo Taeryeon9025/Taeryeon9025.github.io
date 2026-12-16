@@ -7,6 +7,14 @@
   <meta name="description" content="Official author website of Taeryeon (Taeryeon Kim). Zero-skipped-step textbooks in Quantum Mechanics, Engineering Mathematics, and Mathematical Physics." />
   <link rel="canonical" href="https://taeryeon9025.github.io/" />
 
+  <!-- MathJax for LaTeX Equations -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
   <!-- Google Knowledge Graph & SEO: Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
@@ -238,6 +246,113 @@
       margin-bottom: 36px;
     }
 
+    /* Author's Preface & Featured Reddit Section */
+    .preface-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--vermilion);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 36px;
+    }
+
+    .preface-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .preface-box p {
+      font-size: 1.06rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+
+    .preface-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .preface-sign {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .featured-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--vermilion);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-card:hover {
+      border-color: var(--amber);
+    }
+
+    .featured-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .sub-pill {
+      color: var(--amber);
+      background-color: rgba(245, 73, 0, 0.14);
+      border: 1px solid var(--vermilion);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stat-highlight {
+      color: var(--amber);
+    }
+
+    .featured-card h3 {
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .featured-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .stat-bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-bar span strong {
+      color: var(--amber);
+    }
+
     .series-block {
       margin-bottom: 44px;
     }
@@ -417,6 +532,65 @@
   </header>
 
   <main>
+    <!-- Pinned Front-Page Section: Author's Preface & Featured 100K+ Reddit Excerpts -->
+    <section id="preface">
+      <div class="container">
+        <div class="preface-box">
+          <span class="preface-label">Author's Preface</span>
+          <p>
+            Drawing on 30 years of lecturing and textbook writing experience, I have strived to write books unlike any other for the era of AI—books that deliver clear concepts, diverse examples, zero-skipped-step derivations of difficult equations, and visual illustrations for complete understanding.
+          </p>
+          <p>
+            I sincerely hope that engineering and physics students around the world will never give up on their dreams and will achieve them. Even by reading just a single page, you will recognize the true value of these books.
+          </p>
+          <div class="preface-sign">&mdash; Taeryeon (Taeryeon Kim)</div>
+        </div>
+
+        <h2>Featured Excerpts &middot; Over 100K+ Views on Reddit</h2>
+        <p class="section-desc">
+          Most-read derivation notes from <em>Dirac's Linear Algebra for QM</em> (Revised Edition in progress with 600 DPI figures).
+        </p>
+
+        <div class="featured-grid">
+          <div class="featured-card">
+            <div>
+              <div class="featured-meta">
+                <span class="sub-pill">r/LinearAlgebra</span>
+                <span class="stat-highlight">57.8K Views</span>
+              </div>
+              <h3>Methods for Finding Inverse Matrices: Gauss-Jordan Elimination</h3>
+              <p>
+                A step-by-step breakdown of elementary row operations and matrix inversion without skipped algebraic steps, designed for physics and engineering foundations.
+              </p>
+            </div>
+            <div class="stat-bar">
+              <span><strong>429</strong> Upvotes</span>
+              <span><strong>99%</strong> Upvote Ratio</span>
+              <span><strong>25</strong> Comments</span>
+            </div>
+          </div>
+
+          <div class="featured-card">
+            <div>
+              <div class="featured-meta">
+                <span class="sub-pill">r/PhysicsStudents</span>
+                <span class="stat-highlight">46.1K Views</span>
+              </div>
+              <h3>How I Introduce Vectors Before Quantum Mechanics</h3>
+              <p>
+                Bridging geometric vectors, abstract vector spaces, and Dirac's bra-ket notation so students transition seamlessly into quantum state vectors.
+              </p>
+            </div>
+            <div class="stat-bar">
+              <span><strong>234</strong> Upvotes</span>
+              <span><strong>98%</strong> Upvote Ratio</span>
+              <span><strong>61</strong> Comments</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="books">
       <div class="container">
         <h2>Published Textbook Catalog</h2>
