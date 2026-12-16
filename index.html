@@ -313,6 +313,47 @@
       color: #ffffff;
     }
 
+    /* Community Verification Grid */
+    .verification-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .report-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .report-card:hover {
+      border-color: var(--vermilion);
+    }
+
+    .report-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .report-caption {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .report-caption strong {
+      color: var(--amber);
+      display: block;
+      margin-bottom: 2px;
+    }
+
     .channel-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -469,6 +510,44 @@
 
         <div class="upcoming-box">
           <strong>Upcoming Revised Editions:</strong> <em>Dirac's Linear Algebra for QM</em> &amp; <em>Schrödinger Equation in Quantum Mechanics (Vol. I – III)</em> are currently undergoing expanded updates with 600 DPI mathematical visualizations and will be listed here upon release.
+        </div>
+      </div>
+    </section>
+
+    <section id="verification">
+      <div class="container">
+        <h2>Community Verification &amp; Reader Reception</h2>
+        <p class="section-desc">
+          Verified analytics and peer reception from global physics readers on r/quantum (click any report to enlarge).
+        </p>
+        <div class="verification-grid">
+          <div class="report-card">
+            <a href="Ang1.png" target="_blank" rel="noopener">
+              <img src="Ang1.png" alt="Angular Momentum and Spin Volume I Community Verification - 22.1K Views, 98% Upvote Ratio" />
+            </a>
+            <div class="report-caption">
+              <strong>Angular Momentum &amp; Spin Vol. I</strong>
+              22.1K Views &middot; 98% Upvote Ratio &middot; Specialist Endorsed
+            </div>
+          </div>
+          <div class="report-card">
+            <a href="HA1.png" target="_blank" rel="noopener">
+              <img src="HA1.png" alt="The Hydrogen Atom Volume I Community Verification - 30.2K Views, 181 Shares" />
+            </a>
+            <div class="report-caption">
+              <strong>The Hydrogen Atom Vol. I</strong>
+              30.2K Views &middot; 98% Upvote Ratio &middot; 181 Direct Shares
+            </div>
+          </div>
+          <div class="report-card">
+            <a href="HA3.png" target="_blank" rel="noopener">
+              <img src="HA3.png" alt="The Hydrogen Atom Volume III Community Verification - 18.5K Views, 100% Upvote Ratio" />
+            </a>
+            <div class="report-caption">
+              <strong>The Hydrogen Atom Vol. III</strong>
+              18.5K Views &middot; 100% Upvote Ratio &middot; 102 Upvotes
+            </div>
+          </div>
         </div>
       </div>
     </section>
