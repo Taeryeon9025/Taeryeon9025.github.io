@@ -343,6 +343,8 @@
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       font-size: 0.85rem;
       color: var(--text-main);
       padding-top: 14px;
@@ -405,6 +407,12 @@
       line-height: 1.45;
       margin-bottom: 16px;
       color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
     }
 
     .card-link {
@@ -524,6 +532,9 @@
         <a class="btn btn-primary" href="https://www.amazon.com/stores/Taeryeon-Kim/author/B0GP5PJM23" target="_blank" rel="noopener">
           View All Books on Amazon
         </a>
+        <a class="btn btn-secondary" href="#notes">
+          Lecture Notes
+        </a>
         <a class="btn btn-secondary" href="#channels">
           Official Channels
         </a>
@@ -564,9 +575,11 @@
               </p>
             </div>
             <div class="stat-bar">
-              <span><strong>429</strong> Upvotes</span>
-              <span><strong>99%</strong> Upvote Ratio</span>
-              <span><strong>25</strong> Comments</span>
+              <div>
+                <span><strong>429</strong> Upvotes</span> &nbsp;&middot;&nbsp;
+                <span><strong>99%</strong> Ratio</span>
+              </div>
+              <a class="card-link" href="notes/matrix-inverse.html">Read Full Note &rarr;</a>
             </div>
           </div>
 
@@ -586,6 +599,29 @@
               <span><strong>98%</strong> Upvote Ratio</span>
               <span><strong>61</strong> Comments</span>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Lecture Notes Section -->
+    <section id="notes">
+      <div class="container">
+        <h2>Academic Lecture Notes &amp; Visual Derivations</h2>
+        <p class="section-desc">
+          Full step-by-step mathematical physics notes with 600 DPI geometric visualizations and quantum mechanics applications.
+        </p>
+
+        <div class="grid">
+          <div class="card" style="border-top: 3px solid var(--vermilion);">
+            <div>
+              <span class="card-tag">Note 01 &middot; Linear Algebra for QM</span>
+              <h4>Inverse Matrix: Gauss-Jordan Elimination &amp; Adjugate Method</h4>
+              <p class="card-desc">
+                Complete derivations of $2\times 2$ and $3\times 3$ matrix inversion, Pauli-X and Hermitian matrix examples, and a 600 DPI geometric visualization of reversible mapping vs. dimension collapse.
+              </p>
+            </div>
+            <a class="card-link" href="notes/matrix-inverse.html">Read Full Note &rarr;</a>
           </div>
         </div>
       </div>
