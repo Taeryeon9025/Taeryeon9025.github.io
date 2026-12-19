@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inverse Matrix: Gauss-Jordan Elimination &amp; Adjugate Method | Taeryeon Kim</title>
+  <meta name="description" content="A rigorous academic note on finding the inverse matrix via Gauss-Jordan elimination and the adjugate (cofactor) method, with quantum mechanics applications (Pauli-X and Hermitian matrices) and geometric visualization by Taeryeon Kim." />
+  <meta name="author" content="Taeryeon Kim" />
+
+  <!-- Schema.org SEO Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "3.2.3 Inverse Matrix: Gauss-Jordan Elimination and Adjugate Method",
+    "author": {
+      "@type": "Person",
+      "name": "Taeryeon Kim",
+      "alternateName": "Taeryeon",
+      "url": "https://taeryeon9025.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Taeryeon Kim"
+    },
+    "mainEntityOfPage": "https://taeryeon9025.github.io/notes/matrix-inverse.html",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #0F1115;
+      --bg-card: #161A22;
+      --bg-box: #1B202B;
+      --border: #2A3241;
+      --text-main: #F1F5F9;
+      --text-sub: #CBD5E1;
+      --text-dim: #94A3B8;
+      --vermilion: #F54900;
+      --amber: #FFC34D;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    nav.top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    nav.top-nav a {
+      color: var(--amber);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav.top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    header.article-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--vermilion);
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--amber);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      margin: 0.2rem 0 0.8rem;
+      font-size: 2rem;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .meta-info {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+
+    h2 {
+      margin-top: 2.8rem;
+      margin-bottom: 1rem;
+      font-size: 1.45rem;
+      color: #FFFFFF;
+      border-left: 4px solid var(--vermilion);
+      padding-left: 0.75rem;
+    }
+
+    h3 {
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+      font-size: 1.18rem;
+      color: var(--amber);
+    }
+
+    p {
+      margin: 0.9rem 0;
+      color: var(--text-sub);
+    }
+
+    ul {
+      color: var(--text-sub);
+      padding-left: 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    .math-block {
+      overflow-x: auto;
+      padding: 0.4rem 0;
+    }
+
+    .example-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--vermilion);
+      border-radius: 8px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.8rem 0;
+    }
+
+    .example-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: #FFFFFF;
+      margin-bottom: 0.7rem;
+    }
+
+    .insight-box {
+      background-color: var(--bg-box);
+      border-left: 3px solid var(--amber);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.2rem;
+    }
+
+    .insight-box strong {
+      color: var(--amber);
+    }
+
+    .step-label {
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-top: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    figure.geo-figure {
+      margin: 2.5rem 0 1.5rem;
+      padding: 1rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    figure.geo-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figure.geo-figure figcaption {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    footer.article-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    footer.article-footer a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    footer.article-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">&larr; Back to Home</a>
+      <span class="brand-tag">Taeryeon Kim &middot; Linear Algebra for Quantum Mechanics</span>
+    </nav>
+
+    <header class="article-header">
+      <span class="section-label">Section 3.2.3 &middot; Mathematical Physics Note</span>
+      <h1>Inverse Matrix: Gauss-Jordan Elimination &amp; Adjugate Method</h1>
+      <div class="meta-info">
+        Author: <strong>Taeryeon Kim</strong> &nbsp;|&nbsp; Dirac's Linear Algebra for Quantum Mechanics Series
+      </div>
+    </header>
+
+    <main>
+      <p>
+        For an $n \times n$ matrix $A$, its inverse matrix, denoted by $A^{-1}$, satisfies
+      </p>
+      <div class="math-block">
+        $$AA^{-1} = A^{-1}A = I,$$
+      </div>
+      <p>
+        where $I$ is the $n \times n$ identity matrix. The inverse exists if and only if $\det(A) \neq 0$, and it represents the inverse transformation that reverses the action of $A$.
+      </p>
+      <p>
+        In quantum mechanics, unitary operators (which preserve norms and total probability) have inverses equal to their Hermitian adjoints, $\hat{U}^{-1} = \hat{U}^{\dagger}$. In an orthonormal basis, their matrix representations satisfy $U^{-1} = U^{\dagger}$.
+      </p>
+
+      <h2>1. Inverse of a $2 \times 2$ Matrix</h2>
+      <p>
+        For a $2 \times 2$ matrix $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, if $\det(A) = ad - bc \neq 0$, the inverse matrix is given by:
+      </p>
+      <div class="math-block">
+        $$A^{-1} = \frac{1}{\det(A)} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">Example: The Quantum NOT Gate (Pauli-X)</div>
+        <p>Find the inverse of the Pauli-X matrix $\sigma_x$, which acts as a bit flip (NOT) gate in quantum computing.</p>
+        <p><strong>Solution:</strong></p>
+        <div class="math-block">
+          $$\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$$
+        </div>
+        <p>Calculate the determinant:</p>
+        <div class="math-block">
+          $$\det(\sigma_x) = (0)(0) - (1)(1) = -1.$$
+        </div>
+        <p>Since $\det(\sigma_x) = -1 \neq 0$, the inverse exists:</p>
+        <div class="math-block">
+          $$\sigma_x^{-1} = \frac{1}{-1} \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \sigma_x.$$
+        </div>
+        <p><strong>Observation:</strong> Notice that $\sigma_x^{-1} = \sigma_x$; the inverse of the Pauli-X matrix is the matrix itself.</p>
+        <div class="insight-box">
+          <strong>Physical Insight:</strong> This matrix is <em>involutory</em> ($\sigma_x^2 = I$). In quantum mechanics, applying the Pauli-X (NOT) gate twice restores a qubit to its original state: $\hat{\sigma}_x(\hat{\sigma}_x |0\rangle) = \hat{\sigma}_x |1\rangle = |0\rangle$. This illustrates that quantum logic gates are reversible.
+        </div>
+      </div>
+
+      <h2>2. Inverse of $3 \times 3$ or Larger Matrices</h2>
+
+      <h3>A. Gauss-Jordan Elimination</h3>
+      <p>
+        To find the inverse of an invertible $n \times n$ matrix $A$, form the augmented matrix $[A \mid I]$ and apply elementary row operations to transform the left block into the identity matrix $I$. The matrix remaining in the right block is the inverse matrix $A^{-1}$:
+      </p>
+      <div class="math-block">
+        $$[A \mid I] \xrightarrow{\text{Elementary Row Operations}} [I \mid A^{-1}].$$
+      </div>
+      <p><strong>Elementary Row Operations:</strong></p>
+      <ul>
+        <li>Interchanging two rows of a matrix.</li>
+        <li>Multiplying all entries in a row by a nonzero scalar ($k \neq 0$).</li>
+        <li>Adding a scalar multiple of one row to another row.</li>
+      </ul>
+
+      <div class="example-box">
+        <div class="example-title">Example 1: Finding the Inverse of a $3 \times 3$ Matrix</div>
+        <p>Find the inverse of the matrix $A$ using Gauss-Jordan elimination:</p>
+        <div class="math-block">
+          $$A = \begin{pmatrix} 1 & 2 & 1 \\ 3 & 7 & 4 \\ 2 & 3 & 2 \end{pmatrix}$$
+        </div>
+        <p><strong>Solution:</strong></p>
+        <p class="step-label">Form the Augmented Matrix:</p>
+        <div class="math-block">
+          $$[A \mid I] = \left(\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 3 & 7 & 4 & 0 & 1 & 0 \\ 2 & 3 & 2 & 0 & 0 & 1 \end{array}\right)$$
+        </div>
+        <p><em>(Note: In row reduction, a pivot is the first nonzero entry in a row, used to eliminate other entries in the same column.)</em></p>
+
+        <p class="step-label">Step 1: Eliminate the entries below the pivot ($1$) in the first column</p>
+        <div class="math-block">
+          $$R_2 - 3R_1 \to R_2, \quad R_3 - 2R_1 \to R_3 \implies \left(\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & -3 & 1 & 0 \\ 0 & -1 & 0 & -2 & 0 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Step 2: Eliminate the entry below the pivot ($1$) in the second column</p>
+        <div class="math-block">
+          $$R_2 + R_3 \to R_3 \implies \left(\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & -3 & 1 & 0 \\ 0 & 0 & 1 & -5 & 1 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Step 3: Eliminate the entries above the pivot ($1$) in the third column</p>
+        <div class="math-block">
+          $$R_1 - R_3 \to R_1, \quad R_2 - R_3 \to R_2 \implies \left(\begin{array}{ccc|ccc} 1 & 2 & 0 & 6 & -1 & -1 \\ 0 & 1 & 0 & 2 & 0 & -1 \\ 0 & 0 & 1 & -5 & 1 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Step 4: Eliminate the entry above the pivot ($1$) in the second column</p>
+        <div class="math-block">
+          $$R_1 - 2R_2 \to R_1 \implies \left(\begin{array}{ccc|ccc} 1 & 0 & 0 & 2 & -1 & 1 \\ 0 & 1 & 0 & 2 & 0 & -1 \\ 0 & 0 & 1 & -5 & 1 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Identify the Inverse Matrix:</p>
+        <p>The left block is now the identity matrix $I$, so the right block is the inverse matrix $A^{-1}$:</p>
+        <div class="math-block">
+          $$A^{-1} = \begin{pmatrix} 2 & -1 & 1 \\ 2 & 0 & -1 \\ -5 & 1 & 1 \end{pmatrix}.$$
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">Example 2: Detecting a Singular $3 \times 3$ Matrix</div>
+        <p>Find the inverse of the matrix $A$ (if it exists):</p>
+        <div class="math-block">
+          $$A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 2 \end{pmatrix}$$
+        </div>
+        <p><strong>Solution:</strong></p>
+        <p class="step-label">Form the Augmented Matrix:</p>
+        <div class="math-block">
+          $$[A \mid I] = \left(\begin{array}{ccc|ccc} 2 & 1 & 0 & 1 & 0 & 0 \\ 1 & 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 2 & 0 & 0 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Step 1: Create a leading $1$ (pivot) in the first column by interchanging $R_1$ and $R_2$</p>
+        <div class="math-block">
+          $$R_1 \leftrightarrow R_2 \implies \left(\begin{array}{ccc|ccc} 1 & 1 & 1 & 0 & 1 & 0 \\ 2 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 2 & 0 & 0 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Step 2: Eliminate the nonzero entry below the pivot in the first column</p>
+        <div class="math-block">
+          $$R_2 - 2R_1 \to R_2 \implies \left(\begin{array}{ccc|ccc} 1 & 1 & 1 & 0 & 1 & 0 \\ 0 & -1 & -2 & 1 & -2 & 0 \\ 0 & 1 & 2 & 0 & 0 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Step 3: Create a leading $1$ (pivot) in the second row by multiplying $R_2$ by $-1$</p>
+        <div class="math-block">
+          $$-R_2 \to R_2 \implies \left(\begin{array}{ccc|ccc} 1 & 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 2 & -1 & 2 & 0 \\ 0 & 1 & 2 & 0 & 0 & 1 \end{array}\right)$$
+        </div>
+
+        <p class="step-label">Step 4: Eliminate the entries above and below the pivot in the second column</p>
+        <div class="math-block">
+          $$R_1 - R_2 \to R_1, \quad R_3 - R_2 \to R_3 \implies \left(\begin{array}{ccc|ccc} 1 & 0 & -1 & 1 & -1 & 0 \\ 0 & 1 & 2 & -1 & 2 & 0 \\ 0 & 0 & 0 & 1 & -2 & 1 \end{array}\right)$$
+        </div>
+
+        <div class="insight-box">
+          <strong>Analyze the Result &amp; Conclusion:</strong> Notice that the last row of the left block consists entirely of zeros, $(0\;\;0\;\;0)$. Because of this zero row, no further elementary row operations can transform the left block into the identity matrix $I$. Therefore, $A$ does not have an inverse; it is a <strong>singular matrix</strong>, and consequently $\det(A) = 0$.
+        </div>
+      </div>
+
+      <h3>B. Using the Adjugate Matrix</h3>
+      <p>
+        The <strong>adjugate matrix</strong> of an $n \times n$ square matrix $A$, denoted by $\operatorname{adj}(A)$, is the transpose of its cofactor matrix $\operatorname{Cof}(A)$. The cofactor matrix $\operatorname{Cof}(A)$ is obtained by replacing each entry $a_{ij}$ of $A$ with its corresponding cofactor $C_{ij}$:
+      </p>
+      <div class="math-block">
+        $$C_{ij} = (-1)^{i+j} \det(M_{ij}),$$
+      </div>
+      <p>
+        where $M_{ij}$ is the $(n-1) \times (n-1)$ submatrix obtained by deleting the $i$-th row and $j$-th column of $A$. Taking the transpose yields the adjugate matrix:
+      </p>
+      <div class="math-block">
+        $$\operatorname{adj}(A) = [\operatorname{Cof}(A)]^T \quad \text{i.e.,} \quad (\operatorname{adj}(A))_{ij} = C_{ji}.$$
+      </div>
+      <p>
+        For any invertible matrix $A$ ($\det(A) \neq 0$), the inverse matrix $A^{-1}$ is given by:
+      </p>
+      <div class="math-block">
+        $$A^{-1} = \frac{1}{\det(A)} \operatorname{adj}(A).$$
+      </div>
+
+      <p><strong>Application to a $2 \times 2$ Matrix:</strong> For $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, deleting the $i$-th row and $j$-th column leaves a $1 \times 1$ submatrix $M_{ij}$ whose minor $\det(M_{ij})$ is simply the single remaining entry:</p>
+      <div class="math-block">
+        $$C_{11} = d, \quad C_{12} = -c, \quad C_{21} = -b, \quad C_{22} = a.$$
+      </div>
+      <div class="math-block">
+        $$\operatorname{Cof}(A) = \begin{pmatrix} d & -c \\ -b & a \end{pmatrix} \implies \operatorname{adj}(A) = [\operatorname{Cof}(A)]^T = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+      </div>
+      <p>Substituting this into $A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A)$ directly recovers the $2 \times 2$ inverse formula above.</p>
+
+      <div class="example-box">
+        <div class="example-title">Example 1: $2 \times 2$ Adjugate and Inverse</div>
+        <p>Find the adjugate matrix and the inverse of $A = \begin{pmatrix} 3 & 7 \\ 2 & 5 \end{pmatrix}$.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Calculate cofactors using $C_{ij} = (-1)^{i+j}\det(M_{ij})$ for the matrix $A$:</p>
+        <div class="math-block">
+          $$C_{11} = (+1)(5) = 5, \quad C_{12} = (-1)(2) = -2, \quad C_{21} = (-1)(7) = -7, \quad C_{22} = (+1)(3) = 3.$$
+        </div>
+        <p>Form the adjugate matrix:</p>
+        <div class="math-block">
+          $$\operatorname{adj}(A) = [\operatorname{Cof}(A)]^T = \begin{pmatrix} C_{11} & C_{21} \\ C_{12} & C_{22} \end{pmatrix} = \begin{pmatrix} 5 & -7 \\ -2 & 3 \end{pmatrix}.$$
+        </div>
+        <p>Since $\det(A) = (3)(5) - (7)(2) = 1$, the inverse matrix is:</p>
+        <div class="math-block">
+          $$A^{-1} = \frac{1}{\det(A)} \operatorname{adj}(A) = \frac{1}{1} \begin{pmatrix} 5 & -7 \\ -2 & 3 \end{pmatrix} = \begin{pmatrix} 5 & -7 \\ -2 & 3 \end{pmatrix}.$$
+        </div>
+        <div class="insight-box">
+          <strong>Physical Meaning:</strong> Notice that $\det(A) = 1 > 0$. Geometrically, this linear transformation preserves both area and orientation in $\mathbb{R}^2$. Furthermore, because $A$ is an integer matrix with $\det(A) = \pm 1$ (here $\det(A) = 1$), its inverse $A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A)$ also consists entirely of integers.
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">Example 2: $3 \times 3$ Adjugate (Symmetric Matrix)</div>
+        <p>Find the adjugate matrix of the symmetric matrix $B$:</p>
+        <div class="math-block">
+          $$B = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}$$
+        </div>
+        <p><strong>Solution:</strong> Since $B$ is symmetric ($B = B^T$), its cofactor matrix is also symmetric ($C_{ij} = C_{ji}$), which reduces the computation to six independent cofactors.</p>
+        <p>Diagonal cofactors ($(-1)^{i+i} = +1$):</p>
+        <div class="math-block">
+          $$C_{11} = +(4 - 1) = 3, \quad C_{22} = +(4 - 0) = 4, \quad C_{33} = +(4 - 1) = 3.$$
+        </div>
+        <p>Off-diagonal cofactors (with alternating signs $(-1)^{i+j}$):</p>
+        <div class="math-block">
+          $$C_{12} = -(-2 - 0) = 2, \quad C_{13} = +(1 - 0) = 1, \quad C_{23} = -(-2 - 0) = 2.$$
+        </div>
+        <p>By symmetry ($C_{ij} = C_{ji}$): $C_{21} = 2$, $C_{31} = 1$, $C_{32} = 2$. Therefore:</p>
+        <div class="math-block">
+          $$\operatorname{adj}(B) = [\operatorname{Cof}(B)]^T = \operatorname{Cof}(B) = \begin{pmatrix} 3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3 \end{pmatrix}.$$
+        </div>
+        <p><strong>Verification:</strong> $\det(B) = 2(3) + (-1)(2) + 0 = 4$, and $B\,\operatorname{adj}(B) = 4I$.</p>
+        <div class="insight-box">
+          <strong>Physical Insight (Symmetry):</strong> In physics, a tridiagonal symmetric matrix of this form represents a one-dimensional system with nearest-neighbor interactions, such as coupled oscillators in a linear chain. Symmetry is preserved under the adjugate operation ($B = B^T \implies [\operatorname{adj}(B)]^T = \operatorname{adj}(B)$), so the inverse $B^{-1} = \frac{1}{\det(B)}\operatorname{adj}(B)$ is also symmetric whenever $\det(B) \neq 0$.
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">Example 3: Inverse of a $3 \times 3$ Real Matrix (Practice)</div>
+        <p>Find the inverse of the matrix $A$ using the adjugate method:</p>
+        <div class="math-block">
+          $$A = \begin{pmatrix} 2 & 1 & 0 \\ -1 & 3 & 2 \\ 0 & 1 & 1 \end{pmatrix}$$
+        </div>
+        <p><strong>Solution:</strong> Expanding along the first row of $A$:</p>
+        <div class="math-block">
+          $$\det(A) = \sum_{j=1}^{3} (-1)^{1+j} a_{1j} \det(M_{1j}) = 2(3 - 2) - 1(-1 - 0) + 0(-1 - 0) = 3.$$
+        </div>
+        <p>Find the cofactor matrix $\operatorname{Cof}(A)$:</p>
+        <div class="math-block">
+          $$\operatorname{Cof}(A) = \begin{pmatrix} +(3\cdot 1 - 2\cdot 1) & -((-1)\cdot 1 - 2\cdot 0) & +((-1)\cdot 1 - 3\cdot 0) \\ -(1\cdot 1 - 0\cdot 1) & +(2\cdot 1 - 0\cdot 0) & -(2\cdot 1 - 1\cdot 0) \\ +(1\cdot 2 - 0\cdot 3) & -(2\cdot 2 - 0\cdot (-1)) & +(2\cdot 3 - 1\cdot (-1)) \end{pmatrix} = \begin{pmatrix} 1 & 1 & -1 \\ -1 & 2 & -2 \\ 2 & -4 & 7 \end{pmatrix}.$$
+        </div>
+        <p>Taking the transpose of $\operatorname{Cof}(A)$ gives the adjugate and inverse:</p>
+        <div class="math-block">
+          $$\operatorname{adj}(A) = [\operatorname{Cof}(A)]^T = \begin{pmatrix} 1 & -1 & 2 \\ 1 & 2 & -4 \\ -1 & -2 & 7 \end{pmatrix}, \qquad A^{-1} = \frac{1}{3} \begin{pmatrix} 1 & -1 & 2 \\ 1 & 2 & -4 \\ -1 & -2 & 7 \end{pmatrix}.$$
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">Example 4: Inverse of a Complex (Hermitian) Matrix</div>
+        <p>Find the inverse of the complex Hermitian matrix $H$:</p>
+        <div class="math-block">
+          $$H = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & i \\ 0 & -i & 2 \end{pmatrix}$$
+        </div>
+        <p><strong>Solution:</strong> Expand along the first row of $H$:</p>
+        <div class="math-block">
+          $$\det(H) = 1 \cdot \bigl(2 \cdot 2 - (i)(-i)\bigr) = 4 - 1 = 3.$$
+        </div>
+        <p>The nonzero cofactors are $C_{11} = 3$, $C_{22} = C_{33} = 2$, $C_{23} = -(-i) = i$, and $C_{32} = -(i) = -i$, giving:</p>
+        <div class="math-block">
+          $$\operatorname{Cof}(H) = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 2 & i \\ 0 & -i & 2 \end{pmatrix}.$$
+        </div>
+        <p>Form the adjugate matrix and inverse:</p>
+        <div class="math-block">
+          $$\operatorname{adj}(H) = [\operatorname{Cof}(H)]^T = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 2 & -i \\ 0 & i & 2 \end{pmatrix}, \qquad H^{-1} = \frac{1}{3} \begin{pmatrix} 3 & 0 & 0 \\ 0 & 2 & -i \\ 0 & i & 2 \end{pmatrix}.$$
+        </div>
+        <div class="insight-box">
+          <strong>Physical Meaning (Preservation of Hermiticity):</strong> The diagonal entries of $H^{-1}$ ($1, 2/3, 2/3$) are real, and its nonzero off-diagonal entries ($\mp i/3$) are purely imaginary complex conjugate pairs, so $(H^{-1})^{\dagger} = H^{-1}$. In quantum mechanics, if an invertible operator is Hermitian ($\hat{H}^{\dagger} = \hat{H}$, representing a physical observable), its inverse is always Hermitian as well: $(H^{-1})^{\dagger} = (H^{\dagger})^{-1} = H^{-1}$.
+        </div>
+      </div>
+
+      <h2>3. Geometric Summary: Reversible Mapping vs. Dimension Collapse</h2>
+      <p>
+        Both algebraic methods&mdash;Gauss-Jordan elimination and the adjugate (cofactor) formula&mdash;share the exact same geometric criterion for invertibility: whether the linear transformation $A$ preserves nonzero volume ($|\det A| > 0$) or collapses the space into a lower dimension ($\det A = 0$).
+      </p>
+
+      <figure class="geo-figure">
+        <img src="../images/matrix_invertibility_geometry_dark_600dpi.png" alt="Geometric Meaning of Matrix Invertibility: Reversible Mapping vs. Dimension Collapse by Taeryeon Kim" />
+        <figcaption>
+          <strong>Figure 1.</strong> Geometric interpretation of matrix invertibility. <strong>(a)</strong> When $\det A \neq 0$, the unit square is mapped to a parallelogram of nonzero area $|\det A| > 0$, allowing a unique reverse mapping $A^{-1}$ (finite $\frac{1}{\det A}$ in the cofactor formula; full row reduction $[A \mid I] \to [I \mid A^{-1}]$ in Gauss-Jordan elimination). <strong>(b)</strong> When $\det A = 0$, the 2D plane collapses onto a 1D line ($\text{Area} = 0$), making the transformation irreversible ($\frac{1}{\det A}$ diverges; Gauss-Jordan produces a zero row).
+        </figcaption>
+      </figure>
+    </main>
+
+    <footer class="article-footer">
+      <div>&copy; 2026 Taeryeon Kim &middot; <a href="../index.html">taeryeon9025.github.io</a></div>
+      <div><a href="../index.html">Return to Archive &rarr;</a></div>
+    </footer>
+  </div>
+</body>
+</html>
