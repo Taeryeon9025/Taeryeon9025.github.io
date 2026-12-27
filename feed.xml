@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Taeryeon - Mathematical Physics &amp; Quantum Mechanics</title>
+    <link>https://taeryeon9025.github.io/</link>
+    <description>Lecture notes and study resources on Linear Algebra, Mathematical Physics, and Quantum Mechanics by Taeryeon.</description>
+    <language>en</language>
+    <atom:link href="https://taeryeon9025.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>LN-02: Eigenvalue Problems and Applications</title>
+      <link>https://taeryeon9025.github.io/</link>
+      <guid>https://taeryeon9025.github.io/#ln-02</guid>
+      <pubDate>Sun, 27 Dec 2026 17:00:00 +0900</pubDate>
+      <description>Detailed lecture notes on eigenvalue problems, diagonalization, and physical applications.</description>
+    </item>
+
+    <item>
+      <title>LN-01: Applied Linear Algebra for Quantum Mechanics</title>
+      <link>https://taeryeon9025.github.io/</link>
+      <guid>https://taeryeon9025.github.io/#ln-01</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0900</pubDate>
+      <description>Foundational linear algebra concepts: vector spaces, basis expansion, and Dirac notation.</description>
+    </item>
+  </channel>
+</rss>
