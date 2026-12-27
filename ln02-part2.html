@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LN-02 (Part 2): Understanding the Eigenvalue Problem | Taeryeon</title>
+  <meta name="description" content="Lecture Note 02 (Part 2): Rigid-body inertia tensor, bearing reaction torque, spin-1 observable Sy, and boundary of the concept with 90-degree rotation." />
+
+  <!-- MathJax 3 Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --border: #30363D;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --accent: #F54900;
+      --highlight: #FFC34D;
+      --link: #58A6FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.78;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    nav.top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+
+    nav.top-nav a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    nav.top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 73, 0, 0.15);
+      color: var(--highlight);
+      border: 1px solid var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.05rem;
+      line-height: 1.28;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      color: #FFFFFF;
+      margin-top: 46px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: var(--highlight);
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul {
+      margin: 0 0 18px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .eq-block {
+      overflow-x: auto;
+      padding: 8px 0;
+      margin: 14px 0;
+    }
+
+    .note-box {
+      background: var(--surface);
+      border-left: 3.5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin: 24px 0;
+      font-size: 0.96rem;
+    }
+
+    .note-box strong {
+      color: var(--highlight);
+    }
+
+    figure {
+      margin: 30px 0;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .highlight-term {
+      color: var(--highlight);
+      font-weight: 600;
+    }
+
+    .part-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: rgba(245, 73, 0, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #D93F00;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="ln02-part1.html">&larr; Back to Part 1</a>
+      <span>Lecture Note 02 &middot; Part 2 of 2</span>
+    </nav>
+
+    <div class="badge">LN-02 &middot; PART 2 (SECTIONS 4–5)</div>
+    <h1>Understanding the Eigenvalue Problem</h1>
+    <p class="subtitle">Physics Applications and Boundary of the Concept &mdash; by Taeryeon</p>
+
+    <!-- SECTION 4 -->
+    <h2>4. Physics Applications</h2>
+    <p>
+      In this section, we treat the eigenvalue problem using each discipline's standard notation: Example 1 adopts classical vector-matrix notation rather than Dirac notation, whereas Example 2 uses abstract operator and Dirac notation as required in quantum mechanics.
+    </p>
+
+    <h3>Example 1: Two-Dimensional Rigid-Body Inertia Tensor (Classical Mechanics, $2 \times 2$ System)</h3>
+    <p>
+      For a rigid body rotating about an axis lying in the $xy$-plane with angular velocity vector $\boldsymbol{\omega}$, the angular momentum vector $\mathbf{L}$ is determined by the symmetric inertia tensor matrix $\mathcal{I}$:
+    </p>
+    <div class="eq-block">
+      $$\mathbf{L} = \mathcal{I}\boldsymbol{\omega}, \qquad \mathcal{I} = \begin{pmatrix} 5 & -2 \\ -2 & 2 \end{pmatrix}\;\text{kg}\cdot\text{m}^2.$$
+    </div>
+    <p>
+      Because of the nonzero off-diagonal products of inertia ($\mathcal{I}_{xy} = \mathcal{I}_{yx} = -2$), $\mathbf{L}$ is generally not parallel to $\boldsymbol{\omega}$. We seek the rotation axes along which the eigenvalue equation $\mathcal{I}\mathbf{u} = \lambda\mathbf{u}$ holds.
+    </p>
+
+    <p><strong>Step 1: Eigenvalues (Principal Moments of Inertia)</strong></p>
+    <p>Solving the characteristic equation $\det(\mathcal{I} - \lambda I) = 0$ yields:</p>
+    <div class="eq-block">
+      $$\det(\mathcal{I} - \lambda I) = (5 - \lambda)(2 - \lambda) - (-2)^2 = 0 \implies \lambda_1 = 1\;\text{kg}\cdot\text{m}^2, \quad \lambda_2 = 6\;\text{kg}\cdot\text{m}^2.$$
+    </div>
+
+    <p><strong>Step 2: Normalized Eigenvectors (Principal Axes of Rotation)</strong></p>
+    <ul>
+      <li>
+        For $\lambda_1 = 1\;\text{kg}\cdot\text{m}^2$:
+        $$\begin{pmatrix} 4 & -2 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} v_x \\ v_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_y = 2v_x \implies \mathbf{u}_1 = \frac{1}{\sqrt{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}.$$
+      </li>
+      <li>
+        For $\lambda_2 = 6\;\text{kg}\cdot\text{m}^2$:
+        $$\begin{pmatrix} -1 & -2 \\ -2 & -4 \end{pmatrix}\begin{pmatrix} v_x \\ v_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_x = -2v_y \implies \mathbf{u}_2 = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ -1 \end{pmatrix}.$$
+      </li>
+    </ul>
+
+    <p><strong>Physical Meaning and Non-Eigenvector Behavior:</strong></p>
+    <p>
+      The eigenvectors $\mathbf{u}_1$ and $\mathbf{u}_2$ define the principal axes of inertia (the axes of minimum and maximum rotational resistance), and $\lambda_1 = 1\;\text{kg}\cdot\text{m}^2$, $\lambda_2 = 6\;\text{kg}\cdot\text{m}^2$ are the principal moments of inertia. Rotating the body about either principal axis keeps $\mathbf{L}$ strictly parallel to $\boldsymbol{\omega}$, yielding balanced rotation with zero bearing reaction torque.
+    </p>
+    <p>
+      When the rotation axis is <strong>NOT</strong> an eigenvector: rotating the body about the $x$-axis with $\boldsymbol{\omega} = (1\;\;0)^T\;\text{rad/s}$ yields $\mathbf{L} = \mathcal{I}\boldsymbol{\omega} = (5\;\;-2)^T\;\text{kg}\cdot\text{m}^2/\text{s}$. The angular momentum vector tilts by $\theta = \arctan(2/5) \approx 21.8^\circ$ away from the rotation axis. As the body turns, $\mathbf{L}$ sweeps out a cone around $\boldsymbol{\omega}$, requiring a continuous external torque $\boldsymbol{\tau} = d\mathbf{L}/dt$ on the shaft&mdash;the exact physical origin of wobble in an unbalanced automobile wheel.
+    </p>
+
+    <figure>
+      <img src="images/inertia_tensor_principal_dark_600dpi.png" alt="Two-Dimensional Rigid-Body Inertia Tensor: Principal Axes vs Wobble" />
+      <figcaption>
+        <strong>Figure Description:</strong> In the given $(x, y)$ coordinate system, the inertia tensor $\mathcal{I}$ contains off-diagonal components ($\mathcal{I}_{xy} = -2$), causing $\mathbf{L}$ to misalign with $\boldsymbol{\omega}$ and inducing shaft wobble. Diagonalizing $\mathcal{I}$ along $\mathbf{u}_1$ and $\mathbf{u}_2$ preserves $\mathbf{L} \parallel \boldsymbol{\omega}$ with zero bearing reaction torque ($\tau = 0$). Rotation about $\mathbf{u}_1$ gives the minimum rotational resistance, whereas rotation about $\mathbf{u}_2$ produces six times the resistance.
+      </figcaption>
+    </figure>
+
+    <p>
+      <strong>Origin of the Bearing Reaction Torque:</strong> To prevent the shaft from bending or wobbling while rotating at constant angular velocity $\boldsymbol{\omega}$, the two bearings $A$ and $B$ (separated by a distance $d$) must exert equal and opposite transverse reaction forces $\mathbf{F}_A$ and $\mathbf{F}_B = -\mathbf{F}_A$ on the shaft. This force couple counteracts the asymmetric centrifugal pull of the off-axis mass distribution and supplies the exact dynamic torque <span class="highlight-term">$\boldsymbol{\tau}_{\text{bearing}} = d\mathbf{L}/dt = \boldsymbol{\omega} \times \mathbf{L}$</span> (of magnitude $\tau = F_A d$) required to precess $\mathbf{L}$ continuously about the rotation axis.
+    </p>
+
+    <figure>
+      <img src="images/bearing_reaction_torque_dark_600dpi.png" alt="Physical Origin of Bearing Reaction Torque" />
+      <figcaption>
+        <strong>Figure Description:</strong> The two masses $m$ each trace a circular path around the $x$-axis, perpendicular to the page (parallel to the $yz$-plane). At the instant shown, the upper mass moves out of the page ($\odot$) and feels a centrifugal force in the $+y$ direction, while the lower mass moves into the page ($\otimes$) and feels a centrifugal force in the $-y$ direction. Together, these offset forces create a continuous counterclockwise twisting torque on the shaft. To counteract this twist and keep the shaft aligned, the bearings must continuously exert an opposing clockwise reaction torque (directed into the page, $\otimes$).
+      </figcaption>
+    </figure>
+
+    <div class="note-box">
+      <strong>Note:</strong> In the abstract operator notation of Section 1, this relation corresponds to $|L\rangle = \hat{\mathcal{I}}|\omega\rangle$. Regardless of notation, the underlying mathematical structure is identical: finding the principal axes of a rigid body is the same eigenvalue problem as finding the principal stress directions in Section 3.
+    </div>
+
+    <h3>Example 2: Spin-1 Observable $\hat{S}_y$ (Quantum Mechanics, $3 \times 3$ System)</h3>
+    <p>
+      In quantum mechanics, measurable physical quantities (observables) are represented by Hermitian operators ($\hat{A} = \hat{A}^\dagger$), and physical states are represented by normalized complex kets ($|\psi\rangle$). For a spin-1 particle, the $y$-component of spin angular momentum is represented in the $\hat{S}_z$-eigenbasis by the $3 \times 3$ complex Hermitian matrix:
+    </p>
+    <div class="eq-block">
+      $$\hat{S}_y \doteq S_y = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{pmatrix}, \qquad \hat{S}_y^\dagger = \hat{S}_y.$$
+    </div>
+    <p>
+      Unlike the earlier real examples, every nonzero off-diagonal element is purely imaginary, and all three basis components are coupled into a single irreducible $3 \times 3$ block. We solve the eigenvalue equation $\hat{S}_y|\varphi\rangle = \lambda|\varphi\rangle$.
+    </p>
+
+    <p><strong>Step 1: Eigenvalues</strong></p>
+    <p>Defining the dimensionless parameter $\mu = \lambda/\hbar$, the characteristic equation $\det(S_y/\hbar - \mu I) = 0$ is:</p>
+    <div class="eq-block">
+      $$\det\begin{pmatrix} -\mu & -\frac{i}{\sqrt{2}} & 0 \\ \frac{i}{\sqrt{2}} & -\mu & -\frac{i}{\sqrt{2}} \\ 0 & \frac{i}{\sqrt{2}} & -\mu \end{pmatrix} = -\mu\left(\mu^2 - \frac{1}{2}\right) + \frac{i}{\sqrt{2}}\left(-\frac{i\mu}{\sqrt{2}}\right) = -\mu(\mu^2 - 1) = 0.$$
+    </div>
+    <p>Solving gives $\mu \in \{+1, 0, -1\}$. Despite the complex matrix entries, Hermiticity guarantees strictly real eigenvalues:</p>
+    <div class="eq-block">
+      $$\lambda_1 = +\hbar, \qquad \lambda_2 = 0, \qquad \lambda_3 = -\hbar.$$
+    </div>
+
+    <p><strong>Step 2: Normalized Eigenstates</strong></p>
+    <p>Substitute each $\mu$ into $(S_y/\hbar - \mu I)|\varphi\rangle = 0$ and normalize via $\langle\varphi|\varphi\rangle = |v_1|^2 + |v_2|^2 + |v_3|^2 = 1$:</p>
+    <ul>
+      <li>
+        For $\lambda_1 = +\hbar$ ($\mu = 1$): $v_1 = -\frac{i}{\sqrt{2}}v_2$, $v_3 = \frac{i}{\sqrt{2}}v_2$. Setting $v_2 = i\sqrt{2}$ gives $(1\;\;i\sqrt{2}\;\;-1)^T$ with norm $2$:
+        $$|\varphi_1\rangle \doteq \frac{1}{2}\begin{pmatrix} 1 \\ i\sqrt{2} \\ -1 \end{pmatrix}.$$
+      </li>
+      <li>
+        For $\lambda_2 = 0$ ($\mu = 0$): $v_2 = 0$, $v_1 = v_3$:
+        $$|\varphi_2\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}.$$
+      </li>
+      <li>
+        For $\lambda_3 = -\hbar$ ($\mu = -1$): $v_1 = \frac{i}{\sqrt{2}}v_2$, $v_3 = -\frac{i}{\sqrt{2}}v_2$. Setting $v_2 = -i\sqrt{2}$ gives $(1\;\;-i\sqrt{2}\;\;-1)^T$ with norm $2$:
+        $$|\varphi_3\rangle \doteq \frac{1}{2}\begin{pmatrix} 1 \\ -i\sqrt{2} \\ -1 \end{pmatrix}.$$
+      </li>
+    </ul>
+    <p>
+      Under the Hermitian inner product $\langle\alpha|\beta\rangle = \sum_k \alpha_k^* \beta_k$, these three eigenstates form a complete orthonormal basis. For instance:
+    </p>
+    <div class="eq-block">
+      $$\langle\varphi_1|\varphi_3\rangle = \frac{1}{4}\bigl[1 + (-i\sqrt{2})(-i\sqrt{2}) + 1\bigr] = \frac{1}{4}(1 - 2 + 1) = 0.$$
+    </div>
+
+    <p><strong>Physical Meaning and Non-Eigenstate Behavior (Quantum Superposition):</strong></p>
+    <p>
+      The eigenvalues $+\hbar, 0, -\hbar$ are the only physically possible outcomes when measuring $S_y$. If the particle is prepared in an eigenstate such as $|\varphi_1\rangle$, measuring $S_y$ yields $+\hbar$ with $100\%$ certainty.
+    </p>
+    <p>
+      Suppose instead that the particle is prepared in $|\psi\rangle \doteq (1\;\;0\;\;0)^T$ (an eigenstate of $\hat{S}_z$, not $\hat{S}_y$). Expanding $|\psi\rangle$ in the $\hat{S}_y$-eigenbasis via $c_i = \langle\varphi_i|\psi\rangle$ gives:
+    </p>
+    <div class="eq-block">
+      $$|\psi\rangle = \frac{1}{2}|\varphi_1\rangle + \frac{1}{\sqrt{2}}|\varphi_2\rangle + \frac{1}{2}|\varphi_3\rangle.$$
+    </div>
+    <p>
+      According to the Born rule $P(\lambda_i) = |c_i|^2$, measuring $S_y$ yields $+\hbar$, $0$, or $-\hbar$ with probabilities:
+    </p>
+    <div class="eq-block">
+      $$P(+\hbar) = \left|\frac{1}{2}\right|^2 = \frac{1}{4}, \qquad P(0) = \left|\frac{1}{\sqrt{2}}\right|^2 = \frac{1}{2}, \qquad P(-\hbar) = \left|\frac{1}{2}\right|^2 = \frac{1}{4}.$$
+    </div>
+
+    <div class="note-box">
+      <strong>Note:</strong> Unlike orbital motion, intrinsic spin has no spatial wavefunction representation $\psi(x)$. The simplicity of this $3 \times 3$ eigenvalue calculation illustrates why the linear-algebraic (operator) formulation&mdash;not merely the wavefunction approach&mdash;is essential in quantum mechanics.
+    </div>
+
+    <!-- SECTION 5 -->
+    <h2>5. Boundary of the Concept: When No Real Eigenkets Exist</h2>
+    <p>
+      In this section, we examine a case with purely imaginary eigenvalues and complex eigenvectors, illustrating why complex numbers must be introduced even when analyzing real matrices. Not every linear operator possesses real eigenvalues or real invariant directions. Consider the $90^\circ$ counterclockwise rotation operator $\hat{R}(\pi/2)$ in the $xy$-plane:
+    </p>
+    <div class="eq-block">
+      $$\hat{R}(\pi/2) \doteq R(\pi/2) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}.$$
+    </div>
+    <p>
+      Notice that $\hat{R}(\pi/2)$ is unitary ($R^\dagger R = I$) and non-Hermitian ($R^\dagger = -R \neq R$), so the real-eigenvalue theorem of Section 1.2 does not apply.
+    </p>
+    <ul>
+      <li>
+        <strong>Geometric Intuition:</strong> Every nonzero vector in $\mathbb{R}^2$ is rotated by $90^\circ$ under $\hat{R}(\pi/2)$. No real line through the origin remains aligned with itself after a $90^\circ$ turn; therefore, no real eigenvector can exist.
+      </li>
+      <li>
+        <strong>Algebraic Verification:</strong> The characteristic equation $\det(R(\pi/2) - \lambda I) = 0$ is:
+        $$\det\begin{pmatrix} -\lambda & -1 \\ 1 & -\lambda \end{pmatrix} = \lambda^2 + 1 = 0 \implies \lambda = \pm i.$$
+      </li>
+    </ul>
+    <p>
+      The algebra matches the geometry directly: the absence of real roots confirms the absence of invariant real axes. Extending to the complex space $\mathbb{C}^2$ yields the complex orthonormal eigenvectors:
+    </p>
+    <div class="eq-block">
+      $$|\varphi_1\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -i \end{pmatrix} \quad (\lambda_1 = +i), \qquad |\varphi_2\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ i \end{pmatrix} \quad (\lambda_2 = -i).$$
+    </div>
+    <p>
+      Under the Hermitian inner product, $\langle\varphi_1|\varphi_2\rangle = \varphi_1^\dagger\varphi_2 = \frac{1}{2}(1 + i^2) = 0$, confirming that eigenvectors of a unitary operator corresponding to distinct eigenvalues are always orthogonal.
+    </p>
+
+    <figure>
+      <img src="images/rotation_90_no_real_eigenvector_dark_600dpi.png" alt="Two-Dimensional 90-Degree Rotation Operator: Absence of Real Eigenvectors" />
+      <figcaption>
+        <strong>Figure Description:</strong> In panel (b), the complex plane displays the purely imaginary eigenvalues $\lambda_1 = +i$ and $\lambda_2 = -i$ on the unit circle. The corresponding complex eigenvector $|\varphi_1\rangle \doteq \frac{1}{\sqrt{2}}(1\;\;-i)^T$ represents a rotating state rather than a fixed real axis: its $x$-component is $1$ and its $y$-component is $-i = e^{-i\pi/2}$. Physically, this represents a state in which the $x$- and $y$-oscillations have equal amplitude and a $90^\circ$ phase difference&mdash;that is, a circularly rotating wave state. Accordingly, $|\varphi_1\rangle$ and $|\varphi_2\rangle$ correspond to the counterclockwise and clockwise rotational modes, respectively.
+      </figcaption>
+    </figure>
+
+    <p>
+      In dynamical systems and control engineering, purely real eigenvalues govern exponential growth, decay, or pure scaling along fixed axes. By contrast, complex eigenvalues ($\lambda = \alpha \pm i\beta$) signify <span class="highlight-term"><em>rotational or oscillatory motion with no fixed real direction</em></span>.
+    </p>
+
+    <!-- NAVIGATION -->
+    <div class="part-nav">
+      <a class="btn" href="ln02-part1.html">&larr; Back to Part 1 (Sections 1–3)</a>
+      <a class="btn btn-primary" href="index.html">Back to Home &rarr;</a>
+    </div>
+
+    <footer>
+      &copy; 2026 Taeryeon &middot; <a href="https://taeryeon9025.github.io" style="color: var(--link); text-decoration: none;">taeryeon9025.github.io</a>
+    </footer>
+  </div>
+</body>
+</html>
