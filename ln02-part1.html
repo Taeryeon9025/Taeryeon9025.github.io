@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LN-02 (Part 1): Understanding the Eigenvalue Problem | Taeryeon</title>
+  <meta name="description" content="Lecture Note 02 (Part 1): Mathematical definition, 3x3 geometric structure, diagonalization, coupled mass-spring oscillator, and 3D stress tensor eigenvalue problems." />
+
+  <!-- MathJax 3 Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --border: #30363D;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --accent: #F54900;
+      --highlight: #FFC34D;
+      --link: #58A6FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.78;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    nav.top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+
+    nav.top-nav a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    nav.top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 73, 0, 0.15);
+      color: var(--highlight);
+      border: 1px solid var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.05rem;
+      line-height: 1.28;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      color: #FFFFFF;
+      margin-top: 46px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: var(--highlight);
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul {
+      margin: 0 0 18px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .eq-block {
+      overflow-x: auto;
+      padding: 8px 0;
+      margin: 14px 0;
+    }
+
+    .note-box {
+      background: var(--surface);
+      border-left: 3.5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin: 24px 0;
+      font-size: 0.96rem;
+    }
+
+    .note-box strong {
+      color: var(--highlight);
+    }
+
+    figure {
+      margin: 30px 0;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .highlight-term {
+      color: var(--highlight);
+      font-weight: 600;
+    }
+
+    .part-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: rgba(245, 73, 0, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #D93F00;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html">&larr; Back to Home</a>
+      <span>Lecture Note 02 &middot; Part 1 of 2</span>
+    </nav>
+
+    <div class="badge">LN-02 &middot; PART 1 (SECTIONS 1–3)</div>
+    <h1>Understanding the Eigenvalue Problem</h1>
+    <p class="subtitle">Mathematical Structure, Diagonalization, and Engineering Applications &mdash; by Taeryeon</p>
+
+    <p>
+      In a chosen orthonormal basis, every linear operator $\hat{A}$ is represented by a square matrix $A$ ($\hat{A} \doteq A$), and every state vector (ket) $|\varphi\rangle$ is represented by a column vector.
+    </p>
+    <p>
+      The eigenvalue problem is one of the most important problems in engineering mathematics and physics. Core physical phenomena&mdash;mechanical resonance, structural failure under stress, rigid-body rotational stability, and discrete quantum energy levels&mdash;are all governed by the intrinsic structure of linear operators. Because the eigenvalue problem describes multi-dimensional systems in both engineering and physics, understanding it is essential for academic study and research.
+    </p>
+
+    <!-- SECTION 1 -->
+    <h2>1. Definition and Mathematical Notation</h2>
+    <p>
+      For a linear operator $\hat{A}$ acting on an $n$-dimensional vector space (represented by an $n \times n$ matrix $A$), a nonzero ket $|\varphi\rangle$ is called an <strong>eigenvector</strong> (or <strong>eigenket</strong>) of $\hat{A}$ if the action of $\hat{A}$ on $|\varphi\rangle$ produces only a scalar multiple of the same ket without altering its direction:
+    </p>
+    <div class="eq-block">
+      $$\hat{A}|\varphi\rangle = \lambda|\varphi\rangle, \qquad |\varphi\rangle \neq 0.$$
+    </div>
+    <p>The scalar $\lambda$ is the <strong>eigenvalue</strong> associated with $|\varphi\rangle$.</p>
+
+    <h3>1.1 Derivation of the Characteristic Equation</h3>
+    <p>
+      Introducing the identity operator $\hat{I}$ ($\hat{I} \doteq I$) converts the eigenvalue equation into the homogeneous system:
+    </p>
+    <div class="eq-block">
+      $$(\hat{A} - \lambda\hat{I})|\varphi\rangle = 0.$$
+    </div>
+    <p>
+      A nontrivial solution ($|\varphi\rangle \neq 0$) exists if and only if $\hat{A} - \lambda\hat{I}$ is non-invertible, yielding the characteristic equation:
+    </p>
+    <div class="eq-block">
+      $$\det(\hat{A} - \lambda\hat{I}) = \det(A - \lambda I) = 0.$$
+    </div>
+
+    <h3>1.2 Normalization and Orthogonality</h3>
+    <p>
+      Because any nonzero scalar multiple of an eigenvector remains an eigenvector, each eigenvector is normalized to unit norm:
+    </p>
+    <div class="eq-block">
+      $$\langle\varphi_i|\varphi_i\rangle = 1.$$
+    </div>
+    <p>
+      For a Hermitian operator ($\hat{A} = \hat{A}^\dagger$, or a real symmetric matrix $A = A^T$), all eigenvalues are real ($\lambda_i \in \mathbb{R}$) and eigenvectors corresponding to distinct eigenvalues are mutually orthogonal. Combined with normalization, they form an orthonormal eigenbasis:
+    </p>
+    <div class="eq-block">
+      $$\langle\varphi_i|\varphi_j\rangle = \delta_{ij}.$$
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2>2. $3 \times 3$ Example and Geometric Structure</h2>
+    <p>
+      Consider the Hermitian operator $\hat{A}$ represented in the standard Cartesian basis by the $3 \times 3$ real symmetric matrix:
+    </p>
+    <div class="eq-block">
+      $$\hat{A} \doteq A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 4 \end{pmatrix}.$$
+    </div>
+    <p>
+      Because $A$ has a block-diagonal structure ($2 \times 2$ block in the $xy$-plane and $1 \times 1$ block along the $z$-axis), the algebra remains transparent while illustrating full three-dimensional geometry.
+    </p>
+
+    <p><strong>Step 1: Eigenvalues</strong></p>
+    <p>Form the characteristic equation $\det(A - \lambda I) = 0$:</p>
+    <div class="eq-block">
+      $$\det\begin{pmatrix} 2-\lambda & 1 & 0 \\ 1 & 2-\lambda & 0 \\ 0 & 0 & 4-\lambda \end{pmatrix} = (4-\lambda)\bigl[(2-\lambda)^2 - 1^2\bigr] = 0$$
+      $$\implies \lambda_1 = 1, \quad \lambda_2 = 3, \quad \lambda_3 = 4.$$
+    </div>
+
+    <p><strong>Step 2: Normalized Eigenvectors</strong></p>
+    <p>Substitute each eigenvalue back into $(A - \lambda_i I)|\varphi_i\rangle = 0$:</p>
+    <ul>
+      <li>
+        For $\lambda_1 = 1$:
+        $$\begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 3 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \implies x + y = 0,\; z = 0 \implies |\varphi_1\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}.$$
+      </li>
+      <li>
+        For $\lambda_2 = 3$:
+        $$\begin{pmatrix} -1 & 1 & 0 \\ 1 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \implies -x + y = 0,\; z = 0 \implies |\varphi_2\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}.$$
+      </li>
+      <li>
+        For $\lambda_3 = 4$:
+        $$\begin{pmatrix} -2 & 1 & 0 \\ 1 & -2 & 0 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \implies x = 0,\; y = 0 \implies |\varphi_3\rangle \doteq \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}.$$
+      </li>
+    </ul>
+
+    <p><strong>Step 3: Verification of Orthonormality</strong></p>
+    <p>Direct inner products confirm mutual orthogonality and unit norm:</p>
+    <div class="eq-block">
+      $$\langle\varphi_1|\varphi_2\rangle = \frac{1}{2}(1 - 1 + 0) = 0, \qquad \langle\varphi_1|\varphi_3\rangle = 0, \qquad \langle\varphi_2|\varphi_3\rangle = 0,$$
+    </div>
+    <p>and $\langle\varphi_i|\varphi_i\rangle = 1$ ($i = 1, 2, 3$).</p>
+
+    <figure>
+      <img src="images/eigenvalue_3d_scaling_dark_600dpi.png" alt="Geometric Action of the Hermitian Operator A" />
+      <figcaption>
+        <strong>Geometric Meaning:</strong> The normalized eigenvectors $\{|\varphi_1\rangle, |\varphi_2\rangle, |\varphi_3\rangle\}$ form a complete orthonormal basis in $\mathbb{R}^3$. Under $\hat{A}$, none of these three principal directions undergoes rotation or shear; each experiences pure axial scaling by $\lambda_1 = 1$, $\lambda_2 = 3$, and $\lambda_3 = 4$. Equivalently, $\hat{A}$ deforms the unit sphere into an ellipsoid with orthogonal semi-axes of lengths $1, 3, 4$.
+      </figcaption>
+    </figure>
+
+    <h3>2.1 When a Vector Is an Eigenvector</h3>
+    <p>
+      In the standard coordinate basis $(x, y, z)$, applying $\hat{A}$ mixes the $x$- and $y$-components because of the off-diagonal entries $A_{12} = A_{21} = 1$: this is a coupled system in which arbitrary vectors undergo simultaneous stretching and rotation. When the orthonormal eigenvectors $\{|\varphi_1\rangle, |\varphi_2\rangle, |\varphi_3\rangle\}$ are adopted as the reference axes, this complexity disappears. Along these three axes, $\hat{A}$ produces zero rotation and zero shear&mdash;it acts solely as pure scaling:
+    </p>
+    <div class="eq-block">
+      $$\hat{A}|\varphi_1\rangle = 1|\varphi_1\rangle, \qquad \hat{A}|\varphi_2\rangle = 3|\varphi_2\rangle, \qquad \hat{A}|\varphi_3\rangle = 4|\varphi_3\rangle.$$
+    </div>
+    <ul>
+      <li><strong>Meaning of the eigenvectors $|\varphi_i\rangle$:</strong> The intrinsic axes along which a coupled multi-dimensional system decouples into independent one-dimensional problems&mdash;its <em>eigenmodes</em>.</li>
+      <li><strong>Meaning of the eigenvalues $\lambda_i$:</strong> The pure scaling factor along each intrinsic axis&mdash;manifesting physically as squared natural frequencies ($\omega^2$), principal stresses, principal moments of inertia, or quantized measurement values.</li>
+    </ul>
+
+    <h3>2.2 When a Vector Is NOT an Eigenvector</h3>
+    <p>
+      If an arbitrary ket $|\psi\rangle$ does not align with one of the eigenvectors, applying $\hat{A}$ changes its direction. Because $\{|\varphi_1\rangle, |\varphi_2\rangle, |\varphi_3\rangle\}$ forms a complete orthonormal basis, any ket $|\psi\rangle$ can be uniquely expanded as a linear combination (superposition):
+    </p>
+    <div class="eq-block">
+      $$|\psi\rangle = c_1|\varphi_1\rangle + c_2|\varphi_2\rangle + c_3|\varphi_3\rangle, \qquad c_i = \langle\varphi_i|\psi\rangle.$$
+    </div>
+    <p>Applying $\hat{A}$ by linearity gives:</p>
+    <div class="eq-block">
+      $$\hat{A}|\psi\rangle = c_1(1|\varphi_1\rangle) + c_2(3|\varphi_2\rangle) + c_3(4|\varphi_3\rangle).$$
+    </div>
+    <p>
+      Because each basis component is stretched by a different factor ($1$, $3$, and $4$), the relative proportions among the components change, forcing $\hat{A}|\psi\rangle$ to deflect away from the original direction of $|\psi\rangle$.
+    </p>
+
+    <p><strong>Concrete Numerical Verification:</strong></p>
+    <p>
+      Consider the non-eigenvector $|\psi\rangle \doteq (1\;\;0\;\;1)^T$. Its expansion coefficients are $c_1 = \langle\varphi_1|\psi\rangle = \frac{1}{\sqrt{2}}$, $c_2 = \langle\varphi_2|\psi\rangle = \frac{1}{\sqrt{2}}$, and $c_3 = \langle\varphi_3|\psi\rangle = 1$:
+    </p>
+    <div class="eq-block">
+      $$|\psi\rangle = \frac{1}{\sqrt{2}}|\varphi_1\rangle + \frac{1}{\sqrt{2}}|\varphi_2\rangle + 1|\varphi_3\rangle.$$
+    </div>
+    <p>Applying $\hat{A}$ directly produces:</p>
+    <div class="eq-block">
+      $$\hat{A}|\psi\rangle = \frac{1}{\sqrt{2}}(1|\varphi_1\rangle) + \frac{1}{\sqrt{2}}(3|\varphi_2\rangle) + 4|\varphi_3\rangle \doteq \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 4 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix}.$$
+    </div>
+    <p>The deflection angle $\theta$ between $|\psi\rangle$ and $\hat{A}|\psi\rangle$ is:</p>
+    <div class="eq-block">
+      $$\cos\theta = \frac{\langle\psi|\hat{A}|\psi\rangle}{\|\psi\|\,\|\hat{A}\psi\|} = \frac{1(2) + 0(1) + 1(4)}{\sqrt{2}\sqrt{21}} = \frac{6}{\sqrt{42}} \approx 0.9258 \implies \theta \approx 22.2^\circ.$$
+    </div>
+    <p>Under repeated discrete applications,</p>
+    <div class="eq-block">
+      $$\hat{A}^k|\psi\rangle = c_1(1^k|\varphi_1\rangle) + c_2(3^k|\varphi_2\rangle) + c_3(4^k|\varphi_3\rangle),$$
+    </div>
+    <p>
+      the component associated with the largest magnitude eigenvalue ($|\lambda_3| = 4$) grows exponentially faster than the others, pulling the vector progressively toward $|\varphi_3\rangle$.
+    </p>
+    <div class="note-box">
+      <strong>Note:</strong> This directional convergence applies to discrete iterated maps $\hat{A}^k|\psi\rangle$; continuous oscillatory systems governed by second-order differential equations behave differently, as shown in Example 1 of Section 3.
+    </div>
+
+    <h3>2.3 Connection to Diagonalization</h3>
+    <p>
+      Let $A$ be the matrix representation of a Hermitian operator $\hat{A}$ in an initial orthonormal basis ($\hat{A} \doteq A$). Arrange its orthonormal eigenvectors as the columns of a matrix $U = [|\varphi_1\rangle\;\;|\varphi_2\rangle\;\;|\varphi_3\rangle]$. Acting with $A$ on $U$ yields:
+    </p>
+    <div class="eq-block">
+      $$AU = [A|\varphi_1\rangle\;\;A|\varphi_2\rangle\;\;A|\varphi_3\rangle] = [\lambda_1|\varphi_1\rangle\;\;\lambda_2|\varphi_2\rangle\;\;\lambda_3|\varphi_3\rangle] = UD,$$
+    </div>
+    <p>
+      where $D = \mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)$. Because the eigenvectors are orthonormal ($\langle\varphi_i|\varphi_j\rangle = \delta_{ij}$), $U$ is unitary ($U^\dagger U = I$, or orthogonal $U^T U = I$ for real symmetric operators). Multiplying both sides on the left by $U^\dagger$ yields:
+    </p>
+    <div class="eq-block">
+      $$U^\dagger A U = D \iff A = U D U^\dagger.$$
+    </div>
+    <p>
+      The matrix elements of $\hat{A}$ in the eigenbasis are $D_{ij} = (U^\dagger A U)_{ij} = \langle\varphi_i|\hat{A}|\varphi_j\rangle = \lambda_j \delta_{ij}$. Thus all off-diagonal coupling terms vanish, and operator powers ($A^k = U D^k U^\dagger$) and exponentials ($e^{At} = U e^{Dt} U^\dagger$) reduce to direct scalar operations on the eigenvalues.
+    </p>
+
+    <!-- SECTION 3 -->
+    <h2>3. Engineering Applications</h2>
+
+    <h3>Example 1: Coupled Mass-Spring Oscillator (Mechanical Engineering, $2 \times 2$ System)</h3>
+    <p>
+      Two identical masses $m$ move on a frictionless surface, each anchored to a fixed wall by a spring of stiffness $k$ and coupled to each other by a central spring of the same stiffness $k$. Let $x_1(t)$ and $x_2(t)$ denote their horizontal displacements from equilibrium.
+    </p>
+
+    <figure>
+      <img src="images/coupled_oscillator_setup_dark_600dpi.png" alt="Coupled Mass-Spring Oscillator Displacements and Restoring Forces" />
+      <figcaption>Instantaneous configuration ($x_2 > x_1 > 0$) showing the displacements from equilibrium and the restoring forces acting on each mass.</figcaption>
+    </figure>
+
+    <p>Applying Newton's second law ($F = ma$) gives the coupled equations of motion:</p>
+    <div class="eq-block">
+      $$m\ddot{x}_1 = -kx_1 + k(x_2 - x_1) = -2kx_1 + kx_2,$$
+      $$m\ddot{x}_2 = -kx_2 - k(x_2 - x_1) = kx_1 - 2kx_2.$$
+    </div>
+    <p>
+      Representing the displacement state as $|x(t)\rangle \doteq \begin{pmatrix} x_1(t) \\ x_2(t) \end{pmatrix}$ and introducing the dimensionless dynamical operator $\hat{B} \doteq B = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$, the system takes the compact operator form:
+    </p>
+    <div class="eq-block">
+      $$\frac{d^2}{dt^2}|x(t)\rangle = -\frac{k}{m}\hat{B}|x(t)\rangle.$$
+    </div>
+    <p>
+      Seeking synchronous harmonic motion of the form $|x(t)\rangle = |\varphi\rangle\cos(\omega t)$, where $|\varphi\rangle \doteq (v_1\;\;v_2)^T$ is a time-independent amplitude vector and $\omega = 2\pi f = 2\pi/T$ is the angular frequency (rad/s), differentiating twice gives $\frac{d^2}{dt^2}|x(t)\rangle = -\omega^2\cos(\omega t)|\varphi\rangle$. Substituting into the equation of motion converts the differential equation into the eigenvalue problem:
+    </p>
+    <div class="eq-block">
+      $$\frac{k}{m}\hat{B}|\varphi\rangle = \omega^2|\varphi\rangle.$$
+    </div>
+    <p>Setting $\lambda = \frac{m}{k}\omega^2$, we solve $\det(B - \lambda I) = 0$:</p>
+    <div class="eq-block">
+      $$\det\begin{pmatrix} 2-\lambda & -1 \\ -1 & 2-\lambda \end{pmatrix} = (2-\lambda)^2 - 1 = 0 \implies \lambda = 1,\; 3.$$
+    </div>
+    <ul>
+      <li>
+        <strong>Mode 1 (In-Phase):</strong> $\lambda_1 = 1 \implies \omega_1 = \sqrt{k/m}$, $|\varphi_1\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$. Both masses move in the same direction with equal amplitude; the central spring never deforms.
+      </li>
+      <li>
+        <strong>Mode 2 (Out-of-Phase):</strong> $\lambda_2 = 3 \implies \omega_2 = \sqrt{3k/m}$, $|\varphi_2\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. The masses move in opposite directions, deforming the central spring twice as much and tripling the effective restoring force.
+      </li>
+    </ul>
+
+    <figure>
+      <img src="images/coupled_oscillator_modes_dark_600dpi.png" alt="Coupled Mass-Spring Oscillator Normal Modes" />
+      <figcaption>Normal modes (eigenmodes) of the coupled mass-spring system: (a) Mode 1 (in-phase) and (b) Mode 2 (out-of-phase).</figcaption>
+    </figure>
+
+    <p><strong>Physical Meaning and Non-Eigenvector Behavior:</strong></p>
+    <p>
+      Suppose mass 1 is displaced by $1$ unit while mass 2 is held at rest and both are released from rest: $|x(0)\rangle = \frac{1}{\sqrt{2}}|\varphi_1\rangle + \frac{1}{\sqrt{2}}|\varphi_2\rangle \doteq (1\;\;0)^T$. In continuous oscillation, the system evolves as a superposition of both frequencies:
+    </p>
+    <div class="eq-block">
+      $$|x(t)\rangle = \frac{1}{2}\begin{pmatrix} 1 \\ 1 \end{pmatrix}\cos(\omega_1 t) + \frac{1}{2}\begin{pmatrix} 1 \\ -1 \end{pmatrix}\cos(\omega_2 t).$$
+    </div>
+    <p>
+      Geometrically, the deflection of $\hat{B}|\psi\rangle \doteq (2\;\;-1)^T$ by $\theta \approx 26.6^\circ$ from $|\psi\rangle = |x(0)\rangle \doteq (1\;\;0)^T$ indicates that the initial restoring acceleration is misaligned with the initial displacement axis. By contrast, discrete operator iteration $\hat{B}^k|\psi\rangle$ yields $(2\;\;-1)^T$, $(5\;\;-4)^T$, $(14\;\;-13)^T$, rapidly aligning with the dominant eigenvector $|\varphi_2\rangle$ ($\lambda_2 = 3$).
+    </p>
+
+    <figure>
+      <img src="images/coupled_oscillator_statespace_dark_600dpi.png" alt="State-Space Action of B" />
+      <figcaption>State-space action of $\hat{B}$: eigenvectors undergo pure scaling along invariant axes, whereas the non-eigenvector $|\psi\rangle \doteq (1\;\;0)^T$ deflects by $\theta \approx 26.6^\circ$ toward $|\varphi_2\rangle$.</figcaption>
+    </figure>
+
+    <div class="note-box">
+      <strong>Note:</strong> In standard engineering notation, this system is formulated as $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$, leading to the generalized eigenvalue problem $K\mathbf{u} = \omega^2 M\mathbf{u}$. When the masses are unequal ($m_1 \neq m_2$), the normal modes satisfy the mass-orthogonality condition $\mathbf{u}_i^T M \mathbf{u}_j = 0$ ($i \neq j$).
+    </div>
+
+    <h3>Example 2: Three-Dimensional Stress Tensor and Principal Stresses (Solid &amp; Structural Mechanics, $3 \times 3$ System)</h3>
+    <p>
+      At a point inside a loaded structural component, the internal stress state is described by the symmetric stress tensor $\hat{\sigma}$ represented by a $3 \times 3$ real symmetric matrix (in MPa, where $1\;\text{MPa} = 10^6\;\text{N/m}^2$):
+    </p>
+    <div class="eq-block">
+      $$\hat{\sigma} \doteq \sigma = \begin{pmatrix} 50 & 20 & 0 \\ 20 & 20 & 0 \\ 0 & 0 & 30 \end{pmatrix}\;\text{MPa}.$$
+    </div>
+    <p>
+      On any internal cut plane with unit normal vector $|n\rangle$, the traction vector is given by $|t\rangle = \hat{\sigma}|n\rangle$. To find the special planes on which shear stress vanishes completely, we require $|t\rangle$ to be strictly parallel to $|n\rangle$:
+    </p>
+    <div class="eq-block">
+      $$\hat{\sigma}|\varphi\rangle = \lambda|\varphi\rangle.$$
+    </div>
+    <p><strong>Step 1: Eigenvalues (Principal Stresses)</strong></p>
+    <div class="eq-block">
+      $$\det(\sigma - \lambda I) = (30 - \lambda)\bigl[(50 - \lambda)(20 - \lambda) - 400\bigr] = 0 \implies \lambda_1 = 60\;\text{MPa},\quad \lambda_2 = 30\;\text{MPa},\quad \lambda_3 = 10\;\text{MPa}.$$
+    </div>
+    <p><strong>Step 2: Normalized Eigenvectors (Principal Directions)</strong></p>
+    <div class="eq-block">
+      $$|\varphi_1\rangle \doteq \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}, \qquad |\varphi_2\rangle \doteq \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}, \qquad |\varphi_3\rangle \doteq \frac{1}{\sqrt{5}}\begin{pmatrix} 1 \\ -2 \\ 0 \end{pmatrix}.$$
+    </div>
+    <p>
+      On the original $+x$-face with unit normal $|n\rangle \doteq (1\;\;0\;\;0)^T$, the traction vector is $|t\rangle = \hat{\sigma}|n\rangle \doteq (50\;\;20\;\;0)^T\;\text{MPa}$, tilting by $\arctan(20/50) \approx 21.8^\circ$ away from $|n\rangle$ and concealing the true peak normal stress ($60\;\text{MPa}$).
+    </p>
+
+    <figure>
+      <img src="images/stress_tensor_principal_dark_600dpi.png" alt="Three-Dimensional Stress Element: Original Frame vs Principal Stress Frame" />
+      <figcaption>
+        <strong>Figure Interpretation:</strong> Rotating the coordinate axes by $\theta_p = \arctan(1/2) \approx 26.6^\circ$ into the first quadrant eliminates all shear ($\tau = 0$) and exposes the hidden maximum principal stress ($\lambda_1 = 60\;\text{MPa}$) directly along the new normal axis in panel (b). Local rotational equilibrium requires $\tau_{xy} = \tau_{yx} = 20\;\text{MPa}$, accounting for the symmetry of the stress tensor.
+      </figcaption>
+    </figure>
+
+    <div class="note-box">
+      <strong>Engineering Significance:</strong> The maximum eigenvalue ($60\;\text{MPa}$) determines whether the component can withstand the applied load (magnitude), while the eigenvectors ($|\varphi_i\rangle$, principal directions) provide the directional blueprint for structural safety. Tensile cracking develops along the plane perpendicular to $|\varphi_1\rangle$&mdash;here, along the oblique $63.4^\circ$ direction aligned with $|\varphi_3\rangle$ rather than along the $x$- or $y$-axes.
+    </div>
+
+    <!-- NAVIGATION TO PART 2 -->
+    <div class="part-nav">
+      <a class="btn" href="index.html">&larr; Home</a>
+      <a class="btn btn-primary" href="ln02-part2.html">Continue to Part 2 (Sections 4–5) &rarr;</a>
+    </div>
+
+    <footer>
+      &copy; 2026 Taeryeon &middot; <a href="https://taeryeon9025.github.io" style="color: var(--link); text-decoration: none;">taeryeon9025.github.io</a>
+    </footer>
+  </div>
+</body>
+</html>
