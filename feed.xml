@@ -5,11 +5,20 @@
     <link>https://taeryeon9025.github.io/</link>
     <description>Lecture notes and study resources on Linear Algebra, Mathematical Physics, and Quantum Mechanics by Taeryeon.</description>
     <language>en</language>
+    <lastBuildDate>Thu, 31 Dec 2026 12:45:00 +0900</lastBuildDate>
     <atom:link href="https://taeryeon9025.github.io/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
+      <title>LN-03: Understanding the Fourier Transform</title>
+      <link>https://taeryeon9025.github.io/notes/ln03.html</link>
+      <guid>https://taeryeon9025.github.io/notes/ln03.html</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0900</pubDate>
+      <description>From discrete basis expansion to continuous plane waves, rectangular pulse reciprocity, Dirac delta orthogonality, inverse reconstruction, and Parseval's theorem.</description>
+    </item>
+
+    <item>
       <title>LN-02: Eigenvalue Problems and Applications</title>
-      <link>https://taeryeon9025.github.io/</link>
+      <link>https://taeryeon9025.github.io/notes/ln02-part1.html</link>
       <guid>https://taeryeon9025.github.io/#ln-02</guid>
       <pubDate>Sun, 27 Dec 2026 17:00:00 +0900</pubDate>
       <description>Detailed lecture notes on eigenvalue problems, diagonalization, and physical applications.</description>
@@ -17,7 +26,7 @@
 
     <item>
       <title>LN-01: Applied Linear Algebra for Quantum Mechanics</title>
-      <link>https://taeryeon9025.github.io/</link>
+      <link>https://taeryeon9025.github.io/notes/matrix-inverse.html</link>
       <guid>https://taeryeon9025.github.io/#ln-01</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0900</pubDate>
       <description>Foundational linear algebra concepts: vector spaces, basis expansion, and Dirac notation.</description>
