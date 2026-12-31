@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LN-03: Understanding the Fourier Transform | Taeryeon</title>
+  <meta name="description" content="Lecture Note 03: From discrete basis expansion to the Fourier transform, complex plane waves, rectangular pulse reciprocity, Dirac delta orthogonality, inverse reconstruction, and Parseval's theorem." />
+  <link rel="icon" type="image/png" sizes="192x192" href="../taeryeon_favicon_192.png" />
+
+  <!-- MathJax 3 Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --border: #30363D;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --accent: #F54900;
+      --highlight: #FFC34D;
+      --link: #58A6FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.78;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    nav.top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+
+    nav.top-nav a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    nav.top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 73, 0, 0.15);
+      color: var(--highlight);
+      border: 1px solid var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.05rem;
+      line-height: 1.28;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      color: #FFFFFF;
+      margin-top: 46px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: var(--highlight);
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul, ol {
+      margin: 0 0 18px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .eq-block {
+      overflow-x: auto;
+      padding: 8px 0;
+      margin: 14px 0;
+    }
+
+    .eq-highlight {
+      background: var(--surface);
+      border-left: 3.5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 6px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+
+    .note-box {
+      background: var(--surface);
+      border-left: 3.5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin: 24px 0;
+      font-size: 0.96rem;
+    }
+
+    .note-box strong {
+      color: var(--highlight);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--highlight);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: rgba(245, 73, 0, 0.08);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    figure {
+      margin: 30px 0;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.65;
+    }
+
+    figcaption strong {
+      color: var(--highlight);
+    }
+
+    .highlight-term {
+      color: var(--highlight);
+      font-weight: 600;
+    }
+
+    .part-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: rgba(245, 73, 0, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #D93F00;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">&larr; Back to Home</a>
+      <span>Lecture Note 03</span>
+    </nav>
+
+    <div class="badge">LN-03 &middot; FOURIER TRANSFORM</div>
+    <h1>Understanding the Fourier Transform</h1>
+    <p class="subtitle">Basis Expansion, Complex Plane Waves, Dirac Delta, and Parseval's Theorem &mdash; by Taeryeon</p>
+
+    <p>
+      The Fourier transform is one of the most important mathematical foundations in both physics and engineering. In this lecture note, we explain how the Fourier transform is constructed and what it physically means in a clear and detailed manner.
+    </p>
+    <p>
+      Throughout the main text, we use standard physics notation ($x$ and $k$). To help readers connect the same mathematical tool to engineering, we also provide a notation comparison with standard engineering symbols ($t$ and $\omega$).
+    </p>
+
+    <!-- SECTION 1 -->
+    <h2>1. From Discrete Basis Expansion to the Fourier Transform</h2>
+    <p>
+      Any vector $|\psi\rangle$ in a discrete vector space can be expressed as a linear combination of orthonormal basis vectors $\{|e_n\rangle\}$:
+    </p>
+    <div class="eq-block">
+      $$|\psi\rangle = \sum_{n} c_n |e_n\rangle$$
+    </div>
+    <p>
+      Here, each coefficient $c_n$ represents the component of $|\psi\rangle$ along the basis vector $|e_n\rangle$. Since $c_n$ indicates how much of each basis vector is mixed in (the overlap), it represents the orthogonal projection. It is extracted by taking the inner product:
+    </p>
+    <div class="eq-block">
+      $$c_n = \langle e_n | \psi \rangle$$
+    </div>
+    <p>
+      In physics and engineering, we frequently deal with continuous functions (such as a wavefunction $\psi(x)$ or a time signal $f(t)$) rather than finite-dimensional vectors. The Fourier transform is the direct extension of this discrete basis expansion to a continuous space:
+    </p>
+    <ul>
+      <li>The discrete index $n$ becomes a continuous variable $k$ (wavenumber) or $\omega$ (angular frequency).</li>
+      <li>The discrete sum $\sum_n$ becomes a continuous integral $\int_{-\infty}^{\infty} dk$.</li>
+      <li>The discrete coefficient $c_n$ becomes a continuous amplitude function $\varphi(k)$.</li>
+      <li>The basis vectors $|e_n\rangle$ become continuous plane waves $e^{ikx}$.</li>
+    </ul>
+
+    <h3>The Meaning of a &ldquo;Transform&rdquo;: One-to-One Mapping</h3>
+    <p>
+      Mathematically, a transform maps a function from one space (domain) to another. For this transformation to preserve all physical information without any loss, it must be a one-to-one mapping (a reversible correspondence):
+    </p>
+    <div class="eq-block">
+      $$\psi(x) \;\Longleftrightarrow\; \varphi(k)$$
+    </div>
+    <p>
+      Every function $\psi(x)$ in position space corresponds uniquely to a single function $\varphi(k)$ in wavenumber (momentum) space. Because the mapping is one-to-one, we can always move in both directions: from position space to wavenumber space $k$ (Forward Fourier Transform), and back to the exact original function (Inverse Fourier Transform).
+    </p>
+    <p>
+      What is generally called the Fourier transform refers to the forward transform, which maps a function from position space ($x$) or the time domain ($t$) to wavenumber space ($k$) or the frequency domain ($\omega$).
+    </p>
+    <p>
+      In other words, $\psi(x)$ and $\varphi(k)$ are not two different objects. They represent the exact same physical state viewed in two different bases: where the wave is located ($\psi(x)$), and which wavelengths are superposed to build it ($\varphi(k)$).
+    </p>
+
+    <h3>Notation Bridge: Physics vs. Engineering</h3>
+    <p>
+      Although physics and engineering use different symbols, the underlying mathematics is identical:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Physics (Quantum Mechanics)</th>
+            <th>Engineering (Signals &amp; Systems)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Domain Variables</strong></td>
+            <td>Position $x$, Wavenumber $k$ ($p = \hbar k$)</td>
+            <td>Time $t$, Angular frequency $\omega$</td>
+          </tr>
+          <tr>
+            <td><strong>Function Pair</strong></td>
+            <td>$\psi(x) \leftrightarrow \varphi(k)$</td>
+            <td>$f(t) \leftrightarrow F(\omega)$</td>
+          </tr>
+          <tr>
+            <td><strong>Imaginary Unit</strong></td>
+            <td>$i$ ($e^{-ikx}$)</td>
+            <td>$j$ ($e^{-j\omega t}$)</td>
+          </tr>
+          <tr>
+            <td><strong>Scaling Factor</strong></td>
+            <td>Symmetric: $\frac{1}{\sqrt{2\pi}}$ in both transforms</td>
+            <td>Asymmetric: $1$ (forward), $\frac{1}{2\pi}$ (inverse)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2>2. The Forward and Inverse Fourier Transform</h2>
+    <p>
+      Building directly on the idea from Section 1, the momentum-space wavefunction $\varphi(k)$ is simply the continuous expansion coefficient of the position-space wavefunction $\psi(x)$ in the plane-wave basis $e^{ikx}$:
+    </p>
+    <div class="eq-block">
+      $$|\psi\rangle = \sum_{n} c_n |e_n\rangle \;\Longleftrightarrow\; \psi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k) e^{ikx}\,dk$$
+    </div>
+    <p>
+      Here, the scaling factor $\frac{1}{\sqrt{2\pi}}$ arises because integrating the continuous plane-wave basis $e^{ikx}$ directly produces a factor of $2\pi\delta(k - k')$. By splitting this $2\pi$ symmetrically&mdash;multiplying both the forward and inverse transforms by $\frac{1}{\sqrt{2\pi}}$&mdash;the total magnitude (total probability in quantum mechanics) is preserved before and after the transformation ($\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-\infty}^{\infty} |\varphi(k)|^2\,dk$).
+    </p>
+    <p>
+      With this normalization, the pair of Fourier transforms formalizes the exact one-to-one mapping between position space and wavenumber (momentum) space:
+    </p>
+    <div class="eq-highlight">
+      <p style="margin-bottom: 6px;"><strong>1. Forward Fourier Transform</strong> (extracting the coefficient $\varphi(k)$ for each wavenumber $k$):</p>
+      $$\varphi(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \psi(x) e^{-ikx}\,dx$$
+      <p style="margin: 16px 0 6px;"><strong>2. Inverse Fourier Transform</strong> (reconstructing $\psi(x)$ by superposing all plane waves):</p>
+      $$\psi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k) e^{ikx}\,dk$$
+    </div>
+
+    <h3>Understanding the Special Basis $e^{ikx}$</h3>
+    <p>
+      Many learners consider the Fourier transform difficult because it is not immediately obvious why the complex exponential $e^{ikx}$ serves as a basis function. Its properties make it the ideal basis for continuous space:
+    </p>
+    <ul>
+      <li>
+        <strong>Rotation in the Complex Plane and Oscillating Components:</strong> By Euler's formula, $e^{ikx} = \cos(kx) + i\sin(kx)$. As $x$ varies, $e^{ikx}$ continuously rotates along the unit circle (radius $1$) in the complex plane at a constant rate determined by the wavenumber $k$ (counter-clockwise for $k &gt; 0$, and clockwise for $k &lt; 0$). Its projections onto the real and imaginary axes, $\cos(kx)$ and $\sin(kx)$, are the continuously oscillating components. Including the spatial axis $x$, the function traces out a helix of radius $1$ in the three-dimensional space ($x$, $\mathrm{Re}$, $\mathrm{Im}$).
+      </li>
+      <li>
+        <strong>Uniform Magnitude and Pure Wavenumber:</strong> Because its magnitude is uniformly $|e^{ikx}| = 1$ at every position $x$, it has no spatial bias. Consequently, each $e^{ikx}$ represents a pure wave state with a single, definite wavenumber $k$ (a momentum eigenstate with $p = \hbar k$).
+      </li>
+      <li>
+        <strong>Localization via Phase Interference:</strong> Since each individual basis function extends uniformly across all space, a localized wavefunction $\psi(x)$ is constructed solely through the constructive and destructive interference of their complex phases.
+      </li>
+    </ul>
+
+    <figure>
+      <img src="../images/plane_wave_helix_black.png" alt="Three-dimensional helix representation of the complex plane wave" />
+      <figcaption>
+        <strong>Complex Plane Wave $e^{ikx}$:</strong> As $kx$ increases, $e^{ikx} = \cos(kx) + i\sin(kx)$ traces out a unit-radius helix whose projections onto the real and imaginary planes are $\cos(kx)$ and $\sin(kx)$.
+      </figcaption>
+    </figure>
+
+    <h3>Why Do the Exponentials Have Opposite Signs?</h3>
+    <p>
+      In discrete linear algebra, we extract a coefficient $c_n$ by taking the inner product $\langle e_n | \psi \rangle$, which involves the complex conjugate of the basis vector $|e_n\rangle$. Because the complex conjugate of the plane wave $e^{ikx}$ is $e^{-ikx}$:
+    </p>
+    <ul>
+      <li>The <strong>forward transform</strong> projects $\psi(x)$ onto the conjugate basis $e^{-ikx}$ to isolate the exact weight $\varphi(k)$.</li>
+      <li>The <strong>inverse transform</strong> builds $\psi(x)$ using the basis functions $e^{ikx}$.</li>
+    </ul>
+
+    <h3>Constructive and Destructive Interference</h3>
+    <p>
+      How does a sum of infinitely extending plane waves $e^{ikx}$ produce a localized wave packet $\psi(x)$ that exists only near a specific region?
+    </p>
+    <ul>
+      <li>
+        <strong>Constructive Interference:</strong> At the target position (e.g., around $x = 0$), plane waves with different wavenumbers $k$ line up in phase (their peaks align), adding together to form a large amplitude.
+      </li>
+      <li>
+        <strong>Destructive Interference:</strong> Away from that region, the phases of the different $e^{ikx}$ waves fall out of sync and cancel each other out, driving the total amplitude toward zero.
+      </li>
+      <li>
+        <strong>Physical Meaning:</strong> The Fourier transform decomposes any spatial wavefunction $\psi(x)$ into its constituent plane waves $e^{ikx}$. Each value of $\varphi(k)$ tells us both the amplitude (how strongly that wavelength contributes) and the phase (how it is shifted) required to build the exact shape of $\psi(x)$ through constructive and destructive interference.
+      </li>
+    </ul>
+
+    <figure>
+      <img src="../images/wave_packet_superposition_black.png" alt="Formation of a localized wave packet via superposition of plane waves" />
+      <figcaption>
+        <strong>Formation of a Localized Wave Packet via Superposition of Plane Waves</strong><br />
+        <strong>Step 2 &mdash; Few Plane Waves ($N = 5$):</strong> Superposing $5$ discrete plane waves with uniform wavenumber spacing $\delta k$ causes their phases to drift apart away from $x = 0$, partially canceling the amplitude and forming a peak at the origin. However, because the wavenumbers are discretely spaced, all $5$ waves realign in phase at every spatial interval $L = 2\pi/\delta k$, producing periodic wave packets (beats) across space.<br />
+        <strong>Step 3 &mdash; Many Plane Waves ($N = 11$):</strong> Packing $11$ plane waves within the same Gaussian wavenumber envelope reduces the spacing $\delta k$ between adjacent components. Since the repetition period $L = 2\pi/\delta k$ is inversely proportional to $\delta k$, the neighboring peaks (which still have the same full height) are pushed far outside the plotted window&mdash;only their rising tails appear near the edges&mdash;leaving the central wave packet cleanly isolated by a wide region of destructive interference. Here, $2\pi$ in $L = 2\pi/\delta k$ is the one-cycle phase difference ($\delta k \cdot L = 2\pi$) at which adjacent plane waves have the same phase again.
+      </figcaption>
+    </figure>
+
+    <h3>Example: Fourier Transform of a Rectangular Pulse</h3>
+    <p>
+      Consider a normalized rectangular pulse of half-width $a &gt; 0$ (total spatial width $2a$), centered at the origin:
+    </p>
+    <div class="eq-block">
+      $$\psi(x) = \begin{cases} \frac{1}{\sqrt{2a}} &amp; |x| \le a, \\ 0 &amp; |x| &gt; a \end{cases}$$
+    </div>
+
+    <p><strong>Step 1. Verification of Normalization</strong></p>
+    <div class="eq-block">
+      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-a}^{a} \left(\frac{1}{\sqrt{2a}}\right)^2 dx = 1.$$
+    </div>
+
+    <p><strong>Step 2. Evaluation of the Forward Fourier Transform ($k \neq 0$)</strong></p>
+    <div class="eq-block">
+      $$\varphi(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \psi(x) e^{-ikx}\,dx = \frac{1}{2\sqrt{\pi a}} \int_{-a}^{a} e^{-ikx}\,dx.$$
+    </div>
+    <div class="eq-block">
+      $$\int_{-a}^{a} e^{-ikx}\,dx = \left[\frac{e^{-ikx}}{-ik}\right]_{-a}^{a} = \frac{e^{-ika} - e^{-ik(-a)}}{-ik} = \frac{e^{ika} - e^{-ika}}{ik}$$
+    </div>
+    <p>Now apply Euler's formula, $e^{\pm ika} = \cos(ka) \pm i\sin(ka)$:</p>
+    <div class="eq-block">
+      $$e^{ika} - e^{-ika} = 2i\sin(ka).$$
+    </div>
+    <div class="eq-block">
+      $$\varphi(k) = \frac{1}{2\sqrt{\pi a}} \cdot \frac{2i\sin(ka)}{ik} = \frac{1}{\sqrt{\pi a}} \frac{\sin(ka)}{k}.$$
+    </div>
+    <p>
+      To isolate the dimensionless ratio $\frac{\sin(ka)}{ka}$ (the unnormalized sinc function), we multiply the numerator and denominator by $a$:
+    </p>
+    <div class="eq-highlight">
+      $$\varphi(k) = \frac{a}{\sqrt{\pi a}} \frac{\sin(ka)}{ka} = \sqrt{\frac{a}{\pi}} \frac{\sin(ka)}{ka}$$
+    </div>
+
+    <p><strong>Step 3. Behavior at $k = 0$</strong></p>
+    <p>
+      The intermediate step above required dividing by $k$, so $k = 0$ must be checked directly from the integral. Setting $k = 0$ gives $e^{-i(0)x} = 1$ and therefore:
+    </p>
+    <div class="eq-block">
+      $$\varphi(0) = \frac{1}{2\sqrt{\pi a}} \int_{-a}^{a} 1\,dx = \frac{1}{2\sqrt{\pi a}}(2a) = \sqrt{\frac{a}{\pi}}.$$
+    </div>
+    <p>
+      This agrees exactly with the limit of the closed-form expression as $k \to 0$ using $\lim_{u \to 0} \frac{\sin u}{u} = 1$ with $u = ka$:
+    </p>
+    <div class="eq-block">
+      $$\lim_{k \to 0} \varphi(k) = \sqrt{\frac{a}{\pi}} \lim_{k \to 0} \frac{\sin(ka)}{ka} = \sqrt{\frac{a}{\pi}} = \varphi(0).$$
+    </div>
+    <p>Thus $\varphi(k)$ is continuous everywhere, including $k = 0$.</p>
+
+    <p><strong>Step 4. Analytical Properties of $\varphi(k)$</strong></p>
+    <p>
+      Three mathematical properties follow directly from $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$:
+    </p>
+    <ol>
+      <li>
+        <strong>Real and Even Symmetry:</strong> Because $\psi(x)$ is real and even ($\psi(-x) = \psi(x)$), the imaginary sine component in $e^{-ikx} = \cos(kx) - i\sin(kx)$ is odd and integrates to zero over the symmetric interval $[-a, a]$. Consequently, $\varphi(k)$ is purely real and even, satisfying $\varphi(-k) = \varphi(k)$.
+      </li>
+      <li>
+        <strong>Zero Condition and Main-Lobe Width:</strong> For $k \neq 0$, $\varphi(k)$ vanishes whenever $\sin(ka) = 0$:
+        <div class="eq-block">
+          $$ka = n\pi \quad (n = \pm 1, \pm 2, \pm 3, \dots) \implies k_n = \frac{n\pi}{a}.$$
+        </div>
+        The first zeros occur at $k = \pm\frac{\pi}{a}$, giving the main lobe a half-width equal to $\frac{\pi}{a}$ (and a full width of $\frac{2\pi}{a}$ between its first zeros).
+      </li>
+      <li>
+        <strong>Inverse Width Relation:</strong> Multiplying the spatial half-width $a$ by the main-lobe wavenumber half-width $\frac{\pi}{a}$ yields a constant independent of $a$:
+        <div class="eq-block">
+          $$a \cdot \left(\frac{\pi}{a}\right) = \pi.$$
+        </div>
+        Decreasing $a$ raises the spatial amplitude $\frac{1}{\sqrt{2a}}$ while simultaneously lowering the central peak $\varphi(0) = \sqrt{\frac{a}{\pi}}$ and broadening the main lobe $\frac{\pi}{a}$. Conversely, increasing $a$ lowers the spatial amplitude while concentrating $\varphi(k)$ into a taller, narrower peak around $k = 0$.
+      </li>
+    </ol>
+
+    <figure>
+      <img src="../images/rectangular_pulse_ft_black.png" alt="Position-wavenumber reciprocity of a rectangular pulse" />
+      <figcaption>
+        <strong>Position&ndash;Wavenumber Reciprocity of a Rectangular Pulse:</strong> Left: normalized rectangular pulses $\psi(x)$ of half-widths $a = 0.5$ (narrow, orange) and $a = 2.0$ (wide, blue). Right: their corresponding Fourier transforms $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$, with solid dots marking the first zeros at $k = \pm\frac{\pi}{a}$.
+      </figcaption>
+    </figure>
+
+    <div class="note-box">
+      <p style="margin-bottom: 10px;"><strong>Why Perform the Fourier Transform?</strong></p>
+      <p>
+        This figure illustrates the one-to-one correspondence ($\psi(x) \Leftrightarrow \varphi(k)$) between a rectangular pulse $\psi(x)$ in position space and its Fourier transform $\varphi(k)$ in wavenumber space. While $\psi(x)$ shows only where the wave is located, the function $\varphi(k)$ obtained from the Fourier transform reveals which wavenumber (momentum $p = \hbar k$) components are mixed&mdash;and in what amounts&mdash;to construct that spatial shape.
+      </p>
+      <p>
+        As plotted on the right, the Fourier transform $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$ oscillates while vanishing at $k = \pm\frac{\pi}{a}, \pm\frac{2\pi}{a}, \pm\frac{3\pi}{a}, \dots$. The interval between the first zeros centered at $k = 0$ ($|k| &lt; \frac{\pi}{a}$) forms the <em>main lobe</em>, the largest and tallest primary peak. Outside the first zeros ($|k| &gt; \frac{\pi}{a}$) lie the <em>side lobes</em>, an endless sequence of smaller peaks and troughs whose sign alternates between positive ($+$) and negative ($-$) each time $\varphi(k)$ crosses a zero. Because forming the sharp rectangular edges (step discontinuities) at $x = \pm a$ requires very large-$k$ components, these side lobes decay slowly as $1/|k|$.
+      </p>
+      <p style="margin-bottom: 10px;">
+        Comparing the narrow pulse ($a = 0.5$) and the wide pulse ($a = 2.0$) demonstrates a fundamental reciprocal property: a structure narrowly localized in one space spreads widely in the other, whereas a widely spread structure concentrates narrowly in the other.
+      </p>
+      <p style="margin-bottom: 0;">
+        Physically, localizing a wavefunction within a narrow spatial interval requires superposing a broad band ($\Delta k \sim \frac{\pi}{a}$) of plane-wave basis functions $e^{ikx}$, providing the direct Fourier-analytic foundation of the position&ndash;momentum uncertainty principle ($p = \hbar k$). In engineering, decomposing a signal into its frequency components establishes the principle of filtering, allowing specific frequency bands to be isolated or removed.
+      </p>
+    </div>
+
+    <!-- SECTION 3 -->
+    <h2>3. Mathematical Foundation</h2>
+    <p>
+      In Section 1 and Section 2, we introduced the Fourier transform by analogy with a discrete basis expansion and stated two key points without proof: the plane-wave basis $e^{ikx}$ satisfies an orthogonality relation with a factor of $2\pi$, and the symmetric factor $\frac{1}{\sqrt{2\pi}}$ guarantees both exact reconstruction of $\psi(x)$ and conservation of total probability. In this section, we establish these three mathematical results step by step.
+    </p>
+
+    <h3>3.1 Continuous Orthogonality and the Dirac Delta Function</h3>
+    <p>
+      In discrete linear algebra, orthonormal basis vectors $\{|e_n\rangle\}$ satisfy the Kronecker delta relation:
+    </p>
+    <div class="eq-block">
+      $$\langle e_m | e_n \rangle = \delta_{mn} = \begin{cases} 1 &amp; m = n, \\ 0 &amp; m \neq n. \end{cases}$$
+    </div>
+    <p>
+      When we move to the continuous plane-wave basis $e^{ikx}$, the inner product of two basis functions with wavenumbers $k'$ and $k$ becomes the integral
+    </p>
+    <div class="eq-block">
+      $$\int_{-\infty}^{\infty} (e^{ik'x})^* e^{ikx}\,dx = \int_{-\infty}^{\infty} e^{i(k - k')x}\,dx.$$
+    </div>
+    <p>Our goal is to prove that this integral satisfies the continuous orthogonality relation:</p>
+    <div class="eq-highlight">
+      $$\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\,\delta(k - k').$$
+    </div>
+
+    <p><strong>The Dirac Delta Distribution and Its Properties</strong></p>
+    <p>
+      The symbol $\delta(x)$ is the <strong>Dirac delta distribution</strong> (often called the Dirac delta function). It is the continuous counterpart of the Kronecker delta $\delta_{mn}$. Strictly speaking, $\delta(x)$ is not an ordinary function; it is a generalized function (distribution) defined by how it acts inside an integral.
+    </p>
+    <p>
+      Intuitively, we can view $\delta(x)$ as an infinitely narrow, infinitely tall spike centered at $x = 0$ whose total area is $1$:
+    </p>
+    <div class="eq-block">
+      $$\delta(x) = \begin{cases} \infty &amp; x = 0, \\ 0 &amp; x \neq 0, \end{cases} \qquad \text{with} \qquad \int_{-\infty}^{\infty} \delta(x)\,dx = 1.$$
+    </div>
+    <p>For the Fourier transform, we rely on two basic properties of $\delta(x)$:</p>
+    <ul>
+      <li>
+        <strong>Fundamental Integral Property:</strong> For any continuous function $f(x)$ and any real constant $x_0$, the delta distribution picks out the single value of $f$ at the point $x_0$ where the argument of $\delta$ equals zero ($x = x_0$):
+        <div class="eq-block">
+          $$\int_{-\infty}^{\infty} f(x)\delta(x - x_0)\,dx = f(x_0).$$
+        </div>
+        In particular, when $x_0 = 0$, this simplifies to $\int_{-\infty}^{\infty} f(x)\delta(x)\,dx = f(0)$.
+      </li>
+      <li>
+        <strong>Even Symmetry:</strong> The spike is symmetric around zero, so reversing the sign of its argument leaves it unchanged:
+        <div class="eq-block">
+          $$\delta(-x) = \delta(x) \implies \delta(k - k') = \delta(k' - k).$$
+        </div>
+      </li>
+    </ul>
+
+    <p><strong>Proof of Continuous Orthogonality</strong></p>
+    <p>
+      Because $e^{i(k - k')x}$ oscillates indefinitely as $x \to \pm\infty$, we evaluate the integral over a finite interval $[-a, a]$ ($a &gt; 0$) and take the limit $a \to \infty$ inside an integral with a smooth, rapidly decaying test function $f(q)$.
+    </p>
+    <p>
+      Set $q = k - k'$ and define $I_a(q) = \int_{-a}^{a} e^{iqx}\,dx$ (the subscript $a$ indicates the finite integration limit). For $q \neq 0$, Euler's formula gives
+    </p>
+    <div class="eq-block">
+      $$I_a(q) = \int_{-a}^{a} e^{iqx}\,dx = \left[\frac{e^{iqx}}{iq}\right]_{-a}^{a} = \frac{e^{iqa} - e^{-iqa}}{iq} = \frac{2\sin(qa)}{q},$$
+    </div>
+    <p>
+      while at $q = 0$ we have $I_a(0) = \int_{-a}^{a} 1\,dx = 2a$. As $a \to \infty$, the central peak $2a$ grows without bound while its first zeros $q = \pm\frac{\pi}{a}$ move toward $q = 0$.
+    </p>
+    <p>
+      Next, we integrate $f(q)I_a(q)$ and substitute $u = qa$ (so $q = \frac{u}{a}$ and $dq = \frac{du}{a}$):
+    </p>
+    <div class="eq-block">
+      $$\int_{-\infty}^{\infty} f(q)I_a(q)\,dq = \int_{-\infty}^{\infty} f(q)\frac{2\sin(qa)}{q}\,dq = 2\int_{-\infty}^{\infty} f\!\left(\frac{u}{a}\right)\frac{\sin u}{u}\,du.$$
+    </div>
+    <p>
+      Now we take the limit $a \to \infty$. For any fixed $u$, we have $\frac{u}{a} \to 0$ so $f\!\left(\frac{u}{a}\right) \to f(0)$. We pull the constant $f(0)$ outside the integral and apply the Dirichlet integral $\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = \pi$:
+    </p>
+    <div class="eq-block">
+      $$\lim_{a \to \infty} \int_{-\infty}^{\infty} f(q)I_a(q)\,dq = 2f(0)\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = 2\pi f(0) = \int_{-\infty}^{\infty} f(q)\bigl[2\pi\delta(q)\bigr]\,dq,$$
+    </div>
+    <p>
+      where the last equality uses the fundamental integral property of $\delta(q)$. Since this holds for every smooth test function $f(q)$, we substitute $q = k - k'$ back to obtain the continuous orthogonality relation, and we interchange the roles of $x$ and $k$ (with $k'$ replaced by $x'$) for its position-space counterpart:
+    </p>
+    <div class="eq-highlight">
+      $$\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\,\delta(k - k'), \qquad \int_{-\infty}^{\infty} e^{ik(x - x')}\,dk = 2\pi\,\delta(x - x').$$
+    </div>
+    <p>
+      If we divide both sides by $2\pi$, we see why Section 2 places $\frac{1}{\sqrt{2\pi}}$ in front of each plane wave: the normalized basis functions $\frac{1}{\sqrt{2\pi}}e^{ikx}$ satisfy
+    </p>
+    <div class="eq-block">
+      $$\int_{-\infty}^{\infty} \left(\frac{1}{\sqrt{2\pi}}e^{ik'x}\right)^*\left(\frac{1}{\sqrt{2\pi}}e^{ikx}\right)dx = \delta(k - k').$$
+    </div>
+
+    <figure>
+      <img src="../images/dirac_delta_limit_black.png" alt="Convergence of the finite-interval integral to the Dirac delta distribution" />
+      <figcaption>
+        <strong>Convergence of $I_a(q)$ to the Dirac Delta Distribution $2\pi\,\delta(q)$:</strong> This figure shows how the finite-interval integral $I_a(q) = \frac{2\sin(qa)}{q}$ approaches $2\pi\,\delta(q)$ as $a \to \infty$. On the left, when $a$ increases from $1$ to $8$, the central peak height $I_a(0) = 2a$ grows rapidly, while the first zeros at $q = \pm\pi/a$ move closer to $q = 0$ (the arrow points to the $a = 1$ case at $q = \pi$). Despite this shape change, the total area under every curve remains fixed at $2\pi$, and the rapid oscillations for $q \neq 0$ cancel out inside an integral. On the right, the limit $a \to \infty$ produces an infinitely narrow, infinitely tall spike at $q = 0$ with total area $2\pi$, which represents the Dirac delta distribution $2\pi\,\delta(q)$.
+      </figcaption>
+    </figure>
+
+    <h3>3.2 Recovering the Original Function $\psi(x)$</h3>
+    <p>
+      We now prove that the Fourier transform is a true one-to-one mapping: if we apply the forward transform to $\psi(x)$ to obtain $\varphi(k)$, and then apply the inverse transform to $\varphi(k)$, we recover the exact original function $\psi(x)$.
+    </p>
+    <p>We start with the inverse Fourier transform:</p>
+    <div class="eq-block">
+      $$\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k) e^{ikx}\,dk.$$
+    </div>
+    <p>
+      Next, we write the forward Fourier transform for $\varphi(k)$. Because the variable $x$ is already fixed outside the integral above, we use a different dummy integration variable $x'$ inside the forward transform so that the two variables do not get confused:
+    </p>
+    <div class="eq-block">
+      $$\varphi(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \psi(x') e^{-ikx'}\,dx'.$$
+    </div>
+    <p>We substitute this expression for $\varphi(k)$ directly into the inverse transform integral:</p>
+    <div class="eq-block">
+      $$\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k) e^{ikx}\,dk = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \left[\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \psi(x') e^{-ikx'}\,dx'\right] e^{ikx}\,dk$$
+      $$= \frac{1}{2\pi} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \psi(x') e^{ik(x - x')}\,dx'\,dk.$$
+    </div>
+    <p>
+      We exchange the order of integration, and because $\psi(x')$ does not depend on $k$, we pull it outside the $k$-integral:
+    </p>
+    <div class="eq-block">
+      $$= \int_{-\infty}^{\infty} \psi(x') \left[\frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ik(x - x')}\,dk\right] dx'.$$
+    </div>
+    <p>
+      From Section 3.1, we know that $\int_{-\infty}^{\infty} e^{ik(x - x')}\,dk = 2\pi\delta(x - x')$. Therefore, the factor $\frac{1}{2\pi}$ cancels with $2\pi$, and the bracketed integral reduces to $\delta(x - x')$:
+    </p>
+    <div class="eq-block">
+      $$= \int_{-\infty}^{\infty} \psi(x')\delta(x - x')\,dx'.$$
+    </div>
+    <p>
+      Finally, we apply the even symmetry $\delta(x - x') = \delta(x' - x)$ and the fundamental integral property with respect to $x'$:
+    </p>
+    <div class="eq-highlight">
+      $$= \int_{-\infty}^{\infty} \psi(x')\delta(x' - x)\,dx' = \psi(x).$$
+    </div>
+    <p>
+      Thus, for well-behaved (continuous) functions, the inverse transform of $\varphi(k)$ equals $\psi(x)$ identically. By the exact same sequence of steps, if we apply the inverse transform to $\varphi(k)$ and then apply the forward transform, we recover $\varphi(k)$. This confirms mathematically that $\psi(x) \Leftrightarrow \varphi(k)$ is a <span class="highlight-term">completely reversible one-to-one mapping with zero loss of information</span>.
+    </p>
+
+    <h3>3.3 Parseval's Theorem (Unitarity and Probability Conservation)</h3>
+    <p>
+      The third fundamental result of the Fourier transform is <strong>Parseval's theorem</strong> (also called Plancherel's theorem in the continuous domain):
+    </p>
+    <div class="eq-highlight">
+      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-\infty}^{\infty} |\varphi(k)|^2\,dk.$$
+    </div>
+
+    <p><strong>Probability Conservation in Quantum Mechanics</strong></p>
+    <p>
+      In quantum mechanics, $|\psi(x)|^2\,dx$ gives the probability of finding a particle in the infinitesimal position interval $[x, x + dx]$. The normalization condition $\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = 1$ states that the particle must be located somewhere in space with $100\%$ certainty.
+    </p>
+    <p>
+      In the same way, $|\varphi(k)|^2\,dk$ gives the probability of measuring the particle's wavenumber in the interval $[k, k + dk]$ (which corresponds to momentum $p = \hbar k$). Because $\psi(x)$ and $\varphi(k)$ describe the exact same physical state in two different bases, switching from position space to wavenumber space cannot create or destroy probability. If $\psi(x)$ is normalized in position space, then $\varphi(k)$ must automatically satisfy $\int_{-\infty}^{\infty} |\varphi(k)|^2\,dk = 1$ in wavenumber space.
+    </p>
+    <p>
+      In the discrete basis expansion of Section 1, $|\psi\rangle = \sum_{n} c_n |e_n\rangle$, the orthonormality relation yields the squared length (norm) of the state vector:
+    </p>
+    <div class="eq-block">
+      $$\langle \psi | \psi \rangle = \sum_{n} |c_n|^2.$$
+    </div>
+    <p>
+      Because this squared length is an intrinsic property of $|\psi\rangle$, it remains the same no matter which orthonormal basis we choose. In the continuous extension of Section 1, the discrete sum $\sum_n |c_n|^2$ corresponds to $\int_{-\infty}^{\infty} |\psi(x)|^2\,dx$ in the position basis and to $\int_{-\infty}^{\infty} |\varphi(k)|^2\,dk$ in the wavenumber basis. Parseval's theorem confirms that the symmetric Fourier transform (with $\frac{1}{\sqrt{2\pi}}$ in both transforms) <span class="highlight-term">preserves this total norm with no extra scale factor&mdash;the defining property of a unitary transformation on continuous function space</span>.
+    </p>
+
+    <p><strong>Proof of Parseval's Theorem</strong></p>
+    <p>
+      We start from the position-space integral and write $|\psi(x)|^2 = \psi^*(x)\psi(x)$:
+    </p>
+    <div class="eq-block">
+      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-\infty}^{\infty} \psi^*(x)\psi(x)\,dx.$$
+    </div>
+    <p>
+      We express both $\psi(x)$ and its complex conjugate $\psi^*(x)$ using the inverse Fourier transform. To keep the two integrals separate, we use the dummy variable $k$ for $\psi(x)$ and $k'$ for $\psi^*(x)$:
+    </p>
+    <div class="eq-block">
+      $$\psi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k) e^{ikx}\,dk,$$
+      $$\psi^*(x) = \left(\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k') e^{ik'x}\,dk'\right)^* = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi^*(k') e^{-ik'x}\,dk'.$$
+    </div>
+    <p>Here, we used $(e^{ik'x})^* = e^{-ik'x}$ because both $k'$ and $x$ are real.</p>
+    <p>We substitute both expressions into the position-space integral:</p>
+    <div class="eq-block">
+      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-\infty}^{\infty} \left[\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi^*(k') e^{-ik'x}\,dk'\right] \left[\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k) e^{ikx}\,dk\right] dx.$$
+    </div>
+    <p>
+      Next, we multiply the two prefactors, $\frac{1}{\sqrt{2\pi}} \cdot \frac{1}{\sqrt{2\pi}} = \frac{1}{2\pi}$, and combine the two exponentials, $e^{-ik'x} e^{ikx} = e^{i(k - k')x}$:
+    </p>
+    <div class="eq-block">
+      $$= \frac{1}{2\pi} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \varphi^*(k')\varphi(k) e^{i(k - k')x}\,dk'\,dk\,dx.$$
+    </div>
+    <p>
+      We now exchange the order of integration so that we evaluate the $x$-integral first. Because $\varphi^*(k')$ and $\varphi(k)$ do not depend on $x$, we pull them outside the $x$-integral:
+    </p>
+    <div class="eq-block">
+      $$= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \varphi^*(k')\varphi(k) \left[\frac{1}{2\pi} \int_{-\infty}^{\infty} e^{i(k - k')x}\,dx\right] dk'\,dk.$$
+    </div>
+    <p>
+      We apply the continuous orthogonality relation from Section 3.1, $\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\delta(k - k')$. The factor $\frac{1}{2\pi}$ cancels with $2\pi$, leaving $\delta(k - k')$:
+    </p>
+    <div class="eq-block">
+      $$= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \varphi^*(k')\varphi(k)\delta(k - k')\,dk'\,dk.$$
+    </div>
+    <p>
+      Finally, we evaluate the inner $k'$-integral first. Applying the even symmetry $\delta(k - k') = \delta(k' - k)$ and the fundamental integral property with respect to $k'$ yields $\varphi^*(k)$:
+    </p>
+    <div class="eq-block">
+      $$= \int_{-\infty}^{\infty} \left[\int_{-\infty}^{\infty} \varphi^*(k')\delta(k' - k)\,dk'\right] \varphi(k)\,dk$$
+    </div>
+    <div class="eq-highlight">
+      $$= \int_{-\infty}^{\infty} \varphi^*(k)\varphi(k)\,dk = \int_{-\infty}^{\infty} |\varphi(k)|^2\,dk.$$
+    </div>
+    <p>
+      This completes the proof of Parseval's theorem. As an immediate verification using the rectangular pulse example from Section 2, since $\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = 1$, Parseval's theorem guarantees directly that its Fourier transform is automatically normalized as well:
+    </p>
+    <div class="eq-block">
+      $$\int_{-\infty}^{\infty} |\varphi(k)|^2\,dk = \frac{a}{\pi} \int_{-\infty}^{\infty} \frac{\sin^2(ka)}{(ka)^2}\,dk = 1.$$
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="part-nav">
+      <a class="btn" href="ln02-part2.html">&larr; Previous: LN-02 Part 2</a>
+      <a class="btn btn-primary" href="../index.html">Back to Home &rarr;</a>
+    </div>
+
+    <footer>
+      &copy; 2026 Taeryeon &middot; <a href="https://taeryeon9025.github.io" style="color: var(--link); text-decoration: none;">taeryeon9025.github.io</a>
+    </footer>
+  </div>
+</body>
+</html>
