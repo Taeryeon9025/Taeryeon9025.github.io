@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LN-02 (Part 2): Understanding the Eigenvalue Problem | Taeryeon</title>
   <meta name="description" content="Lecture Note 02 (Part 2): Rigid-body inertia tensor, bearing reaction torque, spin-1 observable Sy, and boundary of the concept with 90-degree rotation." />
+  <link rel="icon" type="image/png" sizes="192x192" href="../taeryeon_favicon_192.png" />
 
   <!-- MathJax 3 Configuration -->
   <script>
@@ -124,7 +125,7 @@
     }
 
     li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .eq-block {
@@ -171,7 +172,11 @@
       font-size: 0.92rem;
       color: var(--muted);
       text-align: left;
-      line-height: 1.6;
+      line-height: 1.65;
+    }
+
+    figcaption strong {
+      color: var(--highlight);
     }
 
     .highlight-term {
@@ -183,6 +188,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-top: 56px;
       padding-top: 24px;
       border-top: 1px solid var(--border);
@@ -248,7 +255,7 @@
       For a rigid body rotating about an axis lying in the $xy$-plane with angular velocity vector $\boldsymbol{\omega}$, the angular momentum vector $\mathbf{L}$ is determined by the symmetric inertia tensor matrix $\mathcal{I}$:
     </p>
     <div class="eq-block">
-      $$\mathbf{L} = \mathcal{I}\boldsymbol{\omega}, \qquad \mathcal{I} = \begin{pmatrix} 5 & -2 \\ -2 & 2 \end{pmatrix}\;\text{kg}\cdot\text{m}^2.$$
+      $$\mathbf{L} = \mathcal{I}\boldsymbol{\omega}, \qquad \mathcal{I} = \begin{pmatrix} 5 &amp; -2 \\ -2 &amp; 2 \end{pmatrix}\;\text{kg}\cdot\text{m}^2.$$
     </div>
     <p>
       Because of the nonzero off-diagonal products of inertia ($\mathcal{I}_{xy} = \mathcal{I}_{yx} = -2$), $\mathbf{L}$ is generally not parallel to $\boldsymbol{\omega}$. We seek the rotation axes along which the eigenvalue equation $\mathcal{I}\mathbf{u} = \lambda\mathbf{u}$ holds.
@@ -257,33 +264,44 @@
     <p><strong>Step 1: Eigenvalues (Principal Moments of Inertia)</strong></p>
     <p>Solving the characteristic equation $\det(\mathcal{I} - \lambda I) = 0$ yields:</p>
     <div class="eq-block">
-      $$\det(\mathcal{I} - \lambda I) = (5 - \lambda)(2 - \lambda) - (-2)^2 = 0 \implies \lambda_1 = 1\;\text{kg}\cdot\text{m}^2, \quad \lambda_2 = 6\;\text{kg}\cdot\text{m}^2.$$
+      $$\det(\mathcal{I} - \lambda I) = (5 - \lambda)(2 - \lambda) - (-2)^2 = 0.$$
+    </div>
+    <p>Thus, the principal moments of inertia are:</p>
+    <div class="eq-block">
+      $$\lambda_1 = 1\;\text{kg}\cdot\text{m}^2, \qquad \lambda_2 = 6\;\text{kg}\cdot\text{m}^2.$$
     </div>
 
     <p><strong>Step 2: Normalized Eigenvectors (Principal Axes of Rotation)</strong></p>
     <ul>
       <li>
         For $\lambda_1 = 1\;\text{kg}\cdot\text{m}^2$:
-        $$\begin{pmatrix} 4 & -2 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} v_x \\ v_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_y = 2v_x \implies \mathbf{u}_1 = \frac{1}{\sqrt{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}.$$
+        <div class="eq-block">
+          $$\begin{pmatrix} 4 &amp; -2 \\ -2 &amp; 1 \end{pmatrix}\begin{pmatrix} v_x \\ v_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_y = 2v_x \implies \mathbf{u}_1 = \frac{1}{\sqrt{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}.$$
+        </div>
       </li>
       <li>
         For $\lambda_2 = 6\;\text{kg}\cdot\text{m}^2$:
-        $$\begin{pmatrix} -1 & -2 \\ -2 & -4 \end{pmatrix}\begin{pmatrix} v_x \\ v_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_x = -2v_y \implies \mathbf{u}_2 = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ -1 \end{pmatrix}.$$
+        <div class="eq-block">
+          $$\begin{pmatrix} -1 &amp; -2 \\ -2 &amp; -4 \end{pmatrix}\begin{pmatrix} v_x \\ v_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_x = -2v_y \implies \mathbf{u}_2 = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ -1 \end{pmatrix}.$$
+        </div>
       </li>
     </ul>
 
     <p><strong>Physical Meaning and Non-Eigenvector Behavior:</strong></p>
-    <p>
-      The eigenvectors $\mathbf{u}_1$ and $\mathbf{u}_2$ define the principal axes of inertia (the axes of minimum and maximum rotational resistance), and $\lambda_1 = 1\;\text{kg}\cdot\text{m}^2$, $\lambda_2 = 6\;\text{kg}\cdot\text{m}^2$ are the principal moments of inertia. Rotating the body about either principal axis keeps $\mathbf{L}$ strictly parallel to $\boldsymbol{\omega}$, yielding balanced rotation with zero bearing reaction torque.
-    </p>
-    <p>
-      When the rotation axis is <strong>NOT</strong> an eigenvector: rotating the body about the $x$-axis with $\boldsymbol{\omega} = (1\;\;0)^T\;\text{rad/s}$ yields $\mathbf{L} = \mathcal{I}\boldsymbol{\omega} = (5\;\;-2)^T\;\text{kg}\cdot\text{m}^2/\text{s}$. The angular momentum vector tilts by $\theta = \arctan(2/5) \approx 21.8^\circ$ away from the rotation axis. As the body turns, $\mathbf{L}$ sweeps out a cone around $\boldsymbol{\omega}$, requiring a continuous external torque $\boldsymbol{\tau} = d\mathbf{L}/dt$ on the shaft&mdash;the exact physical origin of wobble in an unbalanced automobile wheel.
-    </p>
+    <ul>
+      <li>
+        <strong>Role of $\mathbf{u}_i$ and $\lambda_i$:</strong> The eigenvectors $\mathbf{u}_1$ and $\mathbf{u}_2$ define the principal axes of inertia (the axes of minimum and maximum rotational resistance), and $\lambda_1 = 1\;\text{kg}\cdot\text{m}^2$, $\lambda_2 = 6\;\text{kg}\cdot\text{m}^2$ are the principal moments of inertia. Rotating the body about either principal axis keeps $\mathbf{L}$ strictly parallel to $\boldsymbol{\omega}$, yielding balanced rotation with zero bearing reaction torque.
+      </li>
+      <li>
+        <strong>When the rotation axis is NOT an eigenvector:</strong> Rotating the body about the $x$-axis with $\boldsymbol{\omega} = (1\;\;0)^T\;\text{rad/s}$ yields $\mathbf{L} = \mathcal{I}\boldsymbol{\omega} = (5\;\;-2)^T\;\text{kg}\cdot\text{m}^2/\text{s}$. The angular momentum vector tilts by $\theta = \arctan(2/5) \approx 21.8^\circ$ away from the rotation axis. As the body turns, $\mathbf{L}$ sweeps out a cone around $\boldsymbol{\omega}$, requiring a continuous external torque $\boldsymbol{\tau} = d\mathbf{L}/dt$ on the shaft. This misalignment is the exact physical origin of wobble in an unbalanced automobile wheel.
+      </li>
+    </ul>
 
     <figure>
-      <img src="../images/inertia_tensor_principal_dark_600dpi.png" alt="Two-Dimensional Rigid-Body Inertia Tensor: Principal Axes vs Wobble" />
+      <img src="../images/inertia_tensor_principal_dark_600dpi.png" alt="Two-Dimensional Rigid-Body Inertia Tensor: Principal Axes vs. Wobble" />
       <figcaption>
-        <strong>Figure Description:</strong> In the given $(x, y)$ coordinate system, the inertia tensor $\mathcal{I}$ contains off-diagonal components ($\mathcal{I}_{xy} = -2$), causing $\mathbf{L}$ to misalign with $\boldsymbol{\omega}$ and inducing shaft wobble. Diagonalizing $\mathcal{I}$ along $\mathbf{u}_1$ and $\mathbf{u}_2$ preserves $\mathbf{L} \parallel \boldsymbol{\omega}$ with zero bearing reaction torque ($\tau = 0$). Rotation about $\mathbf{u}_1$ gives the minimum rotational resistance, whereas rotation about $\mathbf{u}_2$ produces six times the resistance.
+        <strong>Two-Dimensional Rigid-Body Inertia Tensor: Principal Axes vs. Wobble</strong><br />
+        <strong>Figure Description:</strong> In the given $(x, y)$ coordinate system, the inertia tensor $\mathcal{I}$ contains off-diagonal components ($\mathcal{I}_{xy} = -2$), causing $\mathbf{L}$ to misalign with $\boldsymbol{\omega}$ and inducing shaft wobble when rotating about the $x$- or $y$-axis. Finding the eigenvectors $\mathbf{u}_1$ and $\mathbf{u}_2$ identifies the rigid body's intrinsic symmetry axes (principal axes) about which it can rotate smoothly with zero bearing reaction torque ($\tau = 0$). Choosing these two axes as the new coordinate axes diagonalizes $\mathcal{I}$, preserving $\mathbf{L} \parallel \boldsymbol{\omega}$ for rotation about either axis. Rotation about the $\mathbf{u}_1$-axis yields the minimum rotational resistance, requiring the least torque to start or stop, whereas rotation about the $\mathbf{u}_2$-axis produces six times the rotational resistance of the $\mathbf{u}_1$-axis, requiring six times the torque for the same angular acceleration.
       </figcaption>
     </figure>
 
@@ -294,6 +312,7 @@
     <figure>
       <img src="../images/bearing_reaction_torque_dark_600dpi.png" alt="Physical Origin of Bearing Reaction Torque" />
       <figcaption>
+        <strong>Physical Origin of Bearing Reaction Torque ($\boldsymbol{\tau}_{\text{bearing}} = \boldsymbol{\omega} \times \mathbf{L}$)</strong><br />
         <strong>Figure Description:</strong> The two masses $m$ each trace a circular path around the $x$-axis, perpendicular to the page (parallel to the $yz$-plane). At the instant shown, the upper mass moves out of the page ($\odot$) and feels a centrifugal force in the $+y$ direction, while the lower mass moves into the page ($\otimes$) and feels a centrifugal force in the $-y$ direction. Together, these offset forces create a continuous counterclockwise twisting torque on the shaft. To counteract this twist and keep the shaft aligned, the bearings must continuously exert an opposing clockwise reaction torque (directed into the page, $\otimes$).
       </figcaption>
     </figure>
@@ -307,7 +326,7 @@
       In quantum mechanics, measurable physical quantities (observables) are represented by Hermitian operators ($\hat{A} = \hat{A}^\dagger$), and physical states are represented by normalized complex kets ($|\psi\rangle$). For a spin-1 particle, the $y$-component of spin angular momentum is represented in the $\hat{S}_z$-eigenbasis by the $3 \times 3$ complex Hermitian matrix:
     </p>
     <div class="eq-block">
-      $$\hat{S}_y \doteq S_y = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{pmatrix}, \qquad \hat{S}_y^\dagger = \hat{S}_y.$$
+      $$\hat{S}_y \doteq S_y = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 &amp; -i &amp; 0 \\ i &amp; 0 &amp; -i \\ 0 &amp; i &amp; 0 \end{pmatrix}, \qquad \hat{S}_y^\dagger = \hat{S}_y.$$
     </div>
     <p>
       Unlike the earlier real examples, every nonzero off-diagonal element is purely imaginary, and all three basis components are coupled into a single irreducible $3 \times 3$ block. We solve the eigenvalue equation $\hat{S}_y|\varphi\rangle = \lambda|\varphi\rangle$.
@@ -316,7 +335,7 @@
     <p><strong>Step 1: Eigenvalues</strong></p>
     <p>Defining the dimensionless parameter $\mu = \lambda/\hbar$, the characteristic equation $\det(S_y/\hbar - \mu I) = 0$ is:</p>
     <div class="eq-block">
-      $$\det\begin{pmatrix} -\mu & -\frac{i}{\sqrt{2}} & 0 \\ \frac{i}{\sqrt{2}} & -\mu & -\frac{i}{\sqrt{2}} \\ 0 & \frac{i}{\sqrt{2}} & -\mu \end{pmatrix} = -\mu\left(\mu^2 - \frac{1}{2}\right) + \frac{i}{\sqrt{2}}\left(-\frac{i\mu}{\sqrt{2}}\right) = -\mu(\mu^2 - 1) = 0.$$
+      $$\det\begin{pmatrix} -\mu &amp; -\frac{i}{\sqrt{2}} &amp; 0 \\ \frac{i}{\sqrt{2}} &amp; -\mu &amp; -\frac{i}{\sqrt{2}} \\ 0 &amp; \frac{i}{\sqrt{2}} &amp; -\mu \end{pmatrix} = -\mu\left(\mu^2 - \frac{1}{2}\right) + \frac{i}{\sqrt{2}}\left(-\frac{i\mu}{\sqrt{2}}\right) = -\mu(\mu^2 - 1) = 0.$$
     </div>
     <p>Solving gives $\mu \in \{+1, 0, -1\}$. Despite the complex matrix entries, Hermiticity guarantees strictly real eigenvalues:</p>
     <div class="eq-block">
@@ -328,15 +347,21 @@
     <ul>
       <li>
         For $\lambda_1 = +\hbar$ ($\mu = 1$): $v_1 = -\frac{i}{\sqrt{2}}v_2$, $v_3 = \frac{i}{\sqrt{2}}v_2$. Setting $v_2 = i\sqrt{2}$ gives $(1\;\;i\sqrt{2}\;\;-1)^T$ with norm $2$:
-        $$|\varphi_1\rangle \doteq \frac{1}{2}\begin{pmatrix} 1 \\ i\sqrt{2} \\ -1 \end{pmatrix}.$$
+        <div class="eq-block">
+          $$|\varphi_1\rangle \doteq \frac{1}{2}\begin{pmatrix} 1 \\ i\sqrt{2} \\ -1 \end{pmatrix}.$$
+        </div>
       </li>
       <li>
-        For $\lambda_2 = 0$ ($\mu = 0$): $v_2 = 0$, $v_1 = v_3$:
-        $$|\varphi_2\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}.$$
+        For $\lambda_2 = 0$ ($\mu = 0$): $-\frac{i}{\sqrt{2}}v_2 = 0$, $\frac{i}{\sqrt{2}}(v_1 - v_3) = 0 \implies v_2 = 0$, $v_1 = v_3$:
+        <div class="eq-block">
+          $$|\varphi_2\rangle \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}.$$
+        </div>
       </li>
       <li>
         For $\lambda_3 = -\hbar$ ($\mu = -1$): $v_1 = \frac{i}{\sqrt{2}}v_2$, $v_3 = -\frac{i}{\sqrt{2}}v_2$. Setting $v_2 = -i\sqrt{2}$ gives $(1\;\;-i\sqrt{2}\;\;-1)^T$ with norm $2$:
-        $$|\varphi_3\rangle \doteq \frac{1}{2}\begin{pmatrix} 1 \\ -i\sqrt{2} \\ -1 \end{pmatrix}.$$
+        <div class="eq-block">
+          $$|\varphi_3\rangle \doteq \frac{1}{2}\begin{pmatrix} 1 \\ -i\sqrt{2} \\ -1 \end{pmatrix}.$$
+        </div>
       </li>
     </ul>
     <p>
@@ -346,22 +371,22 @@
       $$\langle\varphi_1|\varphi_3\rangle = \frac{1}{4}\bigl[1 + (-i\sqrt{2})(-i\sqrt{2}) + 1\bigr] = \frac{1}{4}(1 - 2 + 1) = 0.$$
     </div>
 
-    <p><strong>Physical Meaning and Non-Eigenstate Behavior (Quantum Superposition):</strong></p>
-    <p>
-      The eigenvalues $+\hbar, 0, -\hbar$ are the only physically possible outcomes when measuring $S_y$. If the particle is prepared in an eigenstate such as $|\varphi_1\rangle$, measuring $S_y$ yields $+\hbar$ with $100\%$ certainty.
-    </p>
-    <p>
-      Suppose instead that the particle is prepared in $|\psi\rangle \doteq (1\;\;0\;\;0)^T$ (an eigenstate of $\hat{S}_z$, not $\hat{S}_y$). Expanding $|\psi\rangle$ in the $\hat{S}_y$-eigenbasis via $c_i = \langle\varphi_i|\psi\rangle$ gives:
-    </p>
-    <div class="eq-block">
-      $$|\psi\rangle = \frac{1}{2}|\varphi_1\rangle + \frac{1}{\sqrt{2}}|\varphi_2\rangle + \frac{1}{2}|\varphi_3\rangle.$$
-    </div>
-    <p>
-      According to the Born rule $P(\lambda_i) = |c_i|^2$, measuring $S_y$ yields $+\hbar$, $0$, or $-\hbar$ with probabilities:
-    </p>
-    <div class="eq-block">
-      $$P(+\hbar) = \left|\frac{1}{2}\right|^2 = \frac{1}{4}, \qquad P(0) = \left|\frac{1}{\sqrt{2}}\right|^2 = \frac{1}{2}, \qquad P(-\hbar) = \left|\frac{1}{2}\right|^2 = \frac{1}{4}.$$
-    </div>
+    <p><strong>Physical Meaning and Non-Eigenstate Behavior:</strong></p>
+    <ul>
+      <li>
+        <strong>Role of $|\varphi_i\rangle$ and $\lambda_i$:</strong> The eigenvalues $+\hbar, 0, -\hbar$ are the only physically possible outcomes when measuring $S_y$. If the particle is prepared in an eigenstate such as $|\varphi_1\rangle$, measuring $S_y$ yields $+\hbar$ with $100\%$ certainty.
+      </li>
+      <li>
+        <strong>When the state is NOT an eigenstate (Quantum Superposition):</strong> Suppose the particle is prepared in $|\psi\rangle \doteq (1\;\;0\;\;0)^T$ (an eigenstate of $\hat{S}_z$, not $\hat{S}_y$). Expanding $|\psi\rangle$ in the $\hat{S}_y$-eigenbasis via $c_i = \langle\varphi_i|\psi\rangle$ gives:
+        <div class="eq-block">
+          $$|\psi\rangle = \frac{1}{2}|\varphi_1\rangle + \frac{1}{\sqrt{2}}|\varphi_2\rangle + \frac{1}{2}|\varphi_3\rangle.$$
+        </div>
+        Measuring $S_y$ no longer yields a single predetermined value. Instead, according to the Born rule $P(\lambda_i) = |c_i|^2$, the measurement yields $+\hbar$, $0$, or $-\hbar$ with probabilities:
+        <div class="eq-block">
+          $$P(+\hbar) = \left|\frac{1}{2}\right|^2 = \frac{1}{4}, \qquad P(0) = \left|\frac{1}{\sqrt{2}}\right|^2 = \frac{1}{2}, \qquad P(-\hbar) = \left|\frac{1}{2}\right|^2 = \frac{1}{4}.$$
+        </div>
+      </li>
+    </ul>
 
     <div class="note-box">
       <strong>Note:</strong> Unlike orbital motion, intrinsic spin has no spatial wavefunction representation $\psi(x)$. The simplicity of this $3 \times 3$ eigenvalue calculation illustrates why the linear-algebraic (operator) formulation&mdash;not merely the wavefunction approach&mdash;is essential in quantum mechanics.
@@ -370,10 +395,13 @@
     <!-- SECTION 5 -->
     <h2>5. Boundary of the Concept: When No Real Eigenkets Exist</h2>
     <p>
-      In this section, we examine a case with purely imaginary eigenvalues and complex eigenvectors, illustrating why complex numbers must be introduced even when analyzing real matrices. Not every linear operator possesses real eigenvalues or real invariant directions. Consider the $90^\circ$ counterclockwise rotation operator $\hat{R}(\pi/2)$ in the $xy$-plane:
+      In this section, we examine a case with purely imaginary eigenvalues and complex eigenvectors, illustrating why complex numbers must be introduced even when analyzing real matrices. Not every linear operator possesses real eigenvalues or real invariant directions.
+    </p>
+    <p>
+      Consider the $90^\circ$ counterclockwise rotation operator $\hat{R}(\pi/2)$ in the $xy$-plane:
     </p>
     <div class="eq-block">
-      $$\hat{R}(\pi/2) \doteq R(\pi/2) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}.$$
+      $$\hat{R}(\pi/2) \doteq R(\pi/2) = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}.$$
     </div>
     <p>
       Notice that $\hat{R}(\pi/2)$ is unitary ($R^\dagger R = I$) and non-Hermitian ($R^\dagger = -R \neq R$), so the real-eigenvalue theorem of Section 1.2 does not apply.
@@ -384,7 +412,9 @@
       </li>
       <li>
         <strong>Algebraic Verification:</strong> The characteristic equation $\det(R(\pi/2) - \lambda I) = 0$ is:
-        $$\det\begin{pmatrix} -\lambda & -1 \\ 1 & -\lambda \end{pmatrix} = \lambda^2 + 1 = 0 \implies \lambda = \pm i.$$
+        <div class="eq-block">
+          $$\det\begin{pmatrix} -\lambda &amp; -1 \\ 1 &amp; -\lambda \end{pmatrix} = \lambda^2 + 1 = 0 \implies \lambda = \pm i.$$
+        </div>
       </li>
     </ul>
     <p>
@@ -400,6 +430,7 @@
     <figure>
       <img src="../images/rotation_90_no_real_eigenvector_dark_600dpi.png" alt="Two-Dimensional 90-Degree Rotation Operator: Absence of Real Eigenvectors" />
       <figcaption>
+        <strong>Two-Dimensional $90^\circ$ Rotation Operator: Absence of Real Eigenvectors</strong><br />
         <strong>Figure Description:</strong> In panel (b), the complex plane displays the purely imaginary eigenvalues $\lambda_1 = +i$ and $\lambda_2 = -i$ on the unit circle. The corresponding complex eigenvector $|\varphi_1\rangle \doteq \frac{1}{\sqrt{2}}(1\;\;-i)^T$ represents a rotating state rather than a fixed real axis: its $x$-component is $1$ and its $y$-component is $-i = e^{-i\pi/2}$. Physically, this represents a state in which the $x$- and $y$-oscillations have equal amplitude and a $90^\circ$ phase difference&mdash;that is, a circularly rotating wave state. Accordingly, $|\varphi_1\rangle$ and $|\varphi_2\rangle$ correspond to the counterclockwise and clockwise rotational modes, respectively.
       </figcaption>
     </figure>
@@ -410,8 +441,9 @@
 
     <!-- NAVIGATION -->
     <div class="part-nav">
-      <a class="btn" href="ln02-part1.html">&larr; Back to Part 1 (Sections 1–3)</a>
-      <a class="btn btn-primary" href="../index.html">Back to Home &rarr;</a>
+      <a class="btn" href="ln02-part1.html">&larr; Back to Part 1</a>
+      <a class="btn" href="../index.html">Home</a>
+      <a class="btn btn-primary" href="ln03.html">Next: LN-03 (Fourier Transform) &rarr;</a>
     </div>
 
     <footer>
