@@ -416,9 +416,6 @@
 
     <figure>
       <img src="../images/plane_wave_helix_black.png" alt="Three-dimensional helix representation of the complex plane wave" />
-      <figcaption>
-        <strong>Complex Plane Wave $e^{ikx}$:</strong> As $kx$ increases, $e^{ikx} = \cos(kx) + i\sin(kx)$ traces out a unit-radius helix whose projections onto the real and imaginary planes are $\cos(kx)$ and $\sin(kx)$.
-      </figcaption>
     </figure>
 
     <h3>Why Do the Exponentials Have Opposite Signs?</h3>
@@ -450,8 +447,11 @@
       <img src="../images/wave_packet_superposition_black.png" alt="Formation of a localized wave packet via superposition of plane waves" />
       <figcaption>
         <strong>Formation of a Localized Wave Packet via Superposition of Plane Waves</strong><br />
-        <strong>Step 2 &mdash; Few Plane Waves ($N = 5$):</strong> Superposing $5$ discrete plane waves with uniform wavenumber spacing $\delta k$ causes their phases to drift apart away from $x = 0$, partially canceling the amplitude and forming a peak at the origin. However, because the wavenumbers are discretely spaced, all $5$ waves realign in phase at every spatial interval $L = 2\pi/\delta k$, producing periodic wave packets (beats) across space.<br />
-        <strong>Step 3 &mdash; Many Plane Waves ($N = 11$):</strong> Packing $11$ plane waves within the same Gaussian wavenumber envelope reduces the spacing $\delta k$ between adjacent components. Since the repetition period $L = 2\pi/\delta k$ is inversely proportional to $\delta k$, the neighboring peaks (which still have the same full height) are pushed far outside the plotted window&mdash;only their rising tails appear near the edges&mdash;leaving the central wave packet cleanly isolated by a wide region of destructive interference. Here, $2\pi$ in $L = 2\pi/\delta k$ is the one-cycle phase difference ($\delta k \cdot L = 2\pi$) at which adjacent plane waves have the same phase again.
+        <strong>Figure Description:</strong><br />
+        <strong>Step 2: Few Plane Waves ($N = 5$)</strong><br />
+        Superposing $5$ discrete plane waves with uniform wavenumber spacing $\delta k$ causes their phases to drift apart away from $x = 0$, partially canceling the amplitude and forming a peak at the origin. However, because the wavenumbers are discretely spaced, all $5$ waves realign in phase at every spatial interval $L = 2\pi/\delta k$, producing periodic wave packets (beats) across space.<br />
+        <strong>Step 3: Many Plane Waves ($N = 11$)</strong><br />
+        Packing $11$ plane waves within the same Gaussian wavenumber envelope reduces the spacing $\delta k$ between adjacent components. Since the repetition period $L = 2\pi/\delta k$ is inversely proportional to $\delta k$, the neighboring peaks (which still have the same full height) are pushed far outside the plotted window&mdash;only their rising tails appear near the edges&mdash;leaving the central wave packet cleanly isolated by a wide region of destructive interference. Here, $2\pi$ in $L = 2\pi/\delta k$ is the one-cycle phase difference ($\delta k \cdot L = 2\pi$) at which adjacent plane waves have the same phase again.
       </figcaption>
     </figure>
 
@@ -494,7 +494,7 @@
       The intermediate step above required dividing by $k$, so $k = 0$ must be checked directly from the integral. Setting $k = 0$ gives $e^{-i(0)x} = 1$ and therefore:
     </p>
     <div class="eq-block">
-      $$\varphi(0) = \frac{1}{2\sqrt{\pi a}} \int_{-a}^{a} 1\,dx = \frac{1}{2\sqrt{\pi a}}(2a) = \sqrt{\frac{a}{\pi}}.$$
+      $$\varphi(0) = \frac{1}{2\sqrt{\pi a}} \int_{-a}^{a} 1\,dx = \frac{1}{2\sqrt{\pi a}}(2a) = \sqrt{\frac{a}{\pi}}$$
     </div>
     <p>
       This agrees exactly with the limit of the closed-form expression as $k \to 0$ using $\lim_{u \to 0} \frac{\sin u}{u} = 1$ with $u = ka$:
@@ -506,7 +506,7 @@
 
     <p><strong>Step 4. Analytical Properties of $\varphi(k)$</strong></p>
     <p>
-      Three mathematical properties follow directly from $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$:
+      Three mathematical properties follow directly from $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$.
     </p>
     <ol>
       <li>
@@ -515,14 +515,14 @@
       <li>
         <strong>Zero Condition and Main-Lobe Width:</strong> For $k \neq 0$, $\varphi(k)$ vanishes whenever $\sin(ka) = 0$:
         <div class="eq-block">
-          $$ka = n\pi \quad (n = \pm 1, \pm 2, \pm 3, \dots) \implies k_n = \frac{n\pi}{a}.$$
+          $$ka = n\pi \quad (n = \pm 1, \pm 2, \pm 3, \dots) \implies k_n = \frac{n\pi}{a}$$
         </div>
         The first zeros occur at $k = \pm\frac{\pi}{a}$, giving the main lobe a half-width equal to $\frac{\pi}{a}$ (and a full width of $\frac{2\pi}{a}$ between its first zeros).
       </li>
       <li>
         <strong>Inverse Width Relation:</strong> Multiplying the spatial half-width $a$ by the main-lobe wavenumber half-width $\frac{\pi}{a}$ yields a constant independent of $a$:
         <div class="eq-block">
-          $$a \cdot \left(\frac{\pi}{a}\right) = \pi.$$
+          $$a \cdot \left(\frac{\pi}{a}\right) = \pi$$
         </div>
         Decreasing $a$ raises the spatial amplitude $\frac{1}{\sqrt{2a}}$ while simultaneously lowering the central peak $\varphi(0) = \sqrt{\frac{a}{\pi}}$ and broadening the main lobe $\frac{\pi}{a}$. Conversely, increasing $a$ lowers the spatial amplitude while concentrating $\varphi(k)$ into a taller, narrower peak around $k = 0$.
       </li>
@@ -531,17 +531,21 @@
     <figure>
       <img src="../images/rectangular_pulse_ft_black.png" alt="Position-wavenumber reciprocity of a rectangular pulse" />
       <figcaption>
-        <strong>Position&ndash;Wavenumber Reciprocity of a Rectangular Pulse:</strong> Left: normalized rectangular pulses $\psi(x)$ of half-widths $a = 0.5$ (narrow, orange) and $a = 2.0$ (wide, blue). Right: their corresponding Fourier transforms $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$, with solid dots marking the first zeros at $k = \pm\frac{\pi}{a}$.
+        <strong>Figure: Position&ndash;Wavenumber Reciprocity of a Rectangular Pulse</strong><br />
+        Left: normalized rectangular pulses $\psi(x)$ of half-widths $a = 0.5$ (narrow, orange) and $a = 2.0$ (wide, blue). Right: their corresponding Fourier transforms $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$, with solid dots marking the first zeros at $k = \pm\frac{\pi}{a}$.
       </figcaption>
     </figure>
 
     <div class="note-box">
-      <p style="margin-bottom: 10px;"><strong>Why Perform the Fourier Transform?</strong></p>
+      <p style="margin-bottom: 10px;"><strong>Figure Description: Why Perform the Fourier Transform?</strong></p>
       <p>
-        This figure illustrates the one-to-one correspondence ($\psi(x) \Leftrightarrow \varphi(k)$) between a rectangular pulse $\psi(x)$ in position space and its Fourier transform $\varphi(k)$ in wavenumber space. While $\psi(x)$ shows only where the wave is located, the function $\varphi(k)$ obtained from the Fourier transform reveals which wavenumber (momentum $p = \hbar k$) components are mixed&mdash;and in what amounts&mdash;to construct that spatial shape.
+        This figure illustrates the one-to-one correspondence ($\psi(x) \Leftrightarrow \varphi(k)$) between a rectangular pulse $\psi(x)$ in position space and its Fourier transform $\varphi(k)$ in wavenumber space.
       </p>
       <p>
-        As plotted on the right, the Fourier transform $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$ oscillates while vanishing at $k = \pm\frac{\pi}{a}, \pm\frac{2\pi}{a}, \pm\frac{3\pi}{a}, \dots$. The interval between the first zeros centered at $k = 0$ ($|k| &lt; \frac{\pi}{a}$) forms the <em>main lobe</em>, the largest and tallest primary peak. Outside the first zeros ($|k| &gt; \frac{\pi}{a}$) lie the <em>side lobes</em>, an endless sequence of smaller peaks and troughs whose sign alternates between positive ($+$) and negative ($-$) each time $\varphi(k)$ crosses a zero. Because forming the sharp rectangular edges (step discontinuities) at $x = \pm a$ requires very large-$k$ components, these side lobes decay slowly as $1/|k|$.
+        While $\psi(x)$ shows only where the wave is located, the function $\varphi(k)$ obtained from the Fourier transform reveals which wavenumber (momentum $p = \hbar k$) components are mixed&mdash;and in what amounts&mdash;to construct that spatial shape.
+      </p>
+      <p>
+        As plotted on the right, the Fourier transform of the rectangular pulse, $\varphi(k) = \sqrt{\frac{a}{\pi}}\frac{\sin(ka)}{ka}$, oscillates while vanishing at $k = \pm\frac{\pi}{a}, \pm\frac{2\pi}{a}, \pm\frac{3\pi}{a}, \dots$. The interval between the first zeros centered at $k = 0$ ($|k| &lt; \frac{\pi}{a}$) forms the <em>main lobe</em>, the largest and tallest primary peak. Outside the first zeros ($|k| &gt; \frac{\pi}{a}$) lie the <em>side lobes</em>, an endless sequence of smaller peaks and troughs whose sign alternates between positive ($+$) and negative ($-$) each time $\varphi(k)$ crosses a zero. Because forming the sharp rectangular edges (step discontinuities) at $x = \pm a$ requires very large-$k$ components, these side lobes decay slowly as $1/|k|$.
       </p>
       <p style="margin-bottom: 10px;">
         Comparing the narrow pulse ($a = 0.5$) and the wide pulse ($a = 2.0$) demonstrates a fundamental reciprocal property: a structure narrowly localized in one space spreads widely in the other, whereas a widely spread structure concentrates narrowly in the other.
@@ -562,17 +566,17 @@
       In discrete linear algebra, orthonormal basis vectors $\{|e_n\rangle\}$ satisfy the Kronecker delta relation:
     </p>
     <div class="eq-block">
-      $$\langle e_m | e_n \rangle = \delta_{mn} = \begin{cases} 1 &amp; m = n, \\ 0 &amp; m \neq n. \end{cases}$$
+      $$\langle e_m | e_n \rangle = \delta_{mn} = \begin{cases} 1 &amp; m = n \\ 0 &amp; m \neq n \end{cases}$$
     </div>
     <p>
       When we move to the continuous plane-wave basis $e^{ikx}$, the inner product of two basis functions with wavenumbers $k'$ and $k$ becomes the integral
     </p>
     <div class="eq-block">
-      $$\int_{-\infty}^{\infty} (e^{ik'x})^* e^{ikx}\,dx = \int_{-\infty}^{\infty} e^{i(k - k')x}\,dx.$$
+      $$\int_{-\infty}^{\infty} (e^{ik'x})^* e^{ikx}\,dx = \int_{-\infty}^{\infty} e^{i(k - k')x}\,dx$$
     </div>
     <p>Our goal is to prove that this integral satisfies the continuous orthogonality relation:</p>
     <div class="eq-highlight">
-      $$\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\,\delta(k - k').$$
+      $$\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\delta(k - k')$$
     </div>
 
     <p><strong>The Dirac Delta Distribution and Its Properties</strong></p>
@@ -583,7 +587,7 @@
       Intuitively, we can view $\delta(x)$ as an infinitely narrow, infinitely tall spike centered at $x = 0$ whose total area is $1$:
     </p>
     <div class="eq-block">
-      $$\delta(x) = \begin{cases} \infty &amp; x = 0, \\ 0 &amp; x \neq 0, \end{cases} \qquad \text{with} \qquad \int_{-\infty}^{\infty} \delta(x)\,dx = 1.$$
+      $$\delta(x) = \begin{cases} \infty &amp; x = 0 \\ 0 &amp; x \neq 0 \end{cases} \qquad \text{with} \qquad \int_{-\infty}^{\infty} \delta(x)\,dx = 1$$
     </div>
     <p>For the Fourier transform, we rely on two basic properties of $\delta(x)$:</p>
     <ul>
@@ -610,7 +614,7 @@
       Set $q = k - k'$ and define $I_a(q) = \int_{-a}^{a} e^{iqx}\,dx$ (the subscript $a$ indicates the finite integration limit). For $q \neq 0$, Euler's formula gives
     </p>
     <div class="eq-block">
-      $$I_a(q) = \int_{-a}^{a} e^{iqx}\,dx = \left[\frac{e^{iqx}}{iq}\right]_{-a}^{a} = \frac{e^{iqa} - e^{-iqa}}{iq} = \frac{2\sin(qa)}{q},$$
+      $$I_a(q) = \int_{-a}^{a} e^{iqx}\,dx = \left[\frac{e^{iqx}}{iq}\right]_{-a}^{a} = \frac{e^{iqa} - e^{-iqa}}{iq} = \frac{2\sin(qa)}{q}$$
     </div>
     <p>
       while at $q = 0$ we have $I_a(0) = \int_{-a}^{a} 1\,dx = 2a$. As $a \to \infty$, the central peak $2a$ grows without bound while its first zeros $q = \pm\frac{\pi}{a}$ move toward $q = 0$.
@@ -622,16 +626,16 @@
       $$\int_{-\infty}^{\infty} f(q)I_a(q)\,dq = \int_{-\infty}^{\infty} f(q)\frac{2\sin(qa)}{q}\,dq = 2\int_{-\infty}^{\infty} f\!\left(\frac{u}{a}\right)\frac{\sin u}{u}\,du.$$
     </div>
     <p>
-      Now we take the limit $a \to \infty$. For any fixed $u$, we have $\frac{u}{a} \to 0$ so $f\!\left(\frac{u}{a}\right) \to f(0)$. We pull the constant $f(0)$ outside the integral and apply the Dirichlet integral $\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = \pi$:
+      Now we take the limit $a \to \infty$. For any fixed $u$, we have $\frac{u}{a} \to 0$ so $f\!\left(\frac{u}{a}\right) \to f(0)$. We pull the constant $f(0)$ outside the integral and apply the Dirichlet integral $\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = \pi.$
     </p>
     <div class="eq-block">
-      $$\lim_{a \to \infty} \int_{-\infty}^{\infty} f(q)I_a(q)\,dq = 2f(0)\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = 2\pi f(0) = \int_{-\infty}^{\infty} f(q)\bigl[2\pi\delta(q)\bigr]\,dq,$$
+      $$\lim_{a \to \infty} \int_{-\infty}^{\infty} f(q)I_a(q)\,dq = 2f(0)\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = 2\pi f(0) = \int_{-\infty}^{\infty} f(q)\bigl[2\pi\delta(q)\bigr]\,dq$$
     </div>
     <p>
       where the last equality uses the fundamental integral property of $\delta(q)$. Since this holds for every smooth test function $f(q)$, we substitute $q = k - k'$ back to obtain the continuous orthogonality relation, and we interchange the roles of $x$ and $k$ (with $k'$ replaced by $x'$) for its position-space counterpart:
     </p>
     <div class="eq-highlight">
-      $$\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\,\delta(k - k'), \qquad \int_{-\infty}^{\infty} e^{ik(x - x')}\,dk = 2\pi\,\delta(x - x').$$
+      $$\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\,\delta(k - k'), \qquad \int_{-\infty}^{\infty} e^{ik(x - x')}\,dk = 2\pi\,\delta(x - x')$$
     </div>
     <p>
       If we divide both sides by $2\pi$, we see why Section 2 places $\frac{1}{\sqrt{2\pi}}$ in front of each plane wave: the normalized basis functions $\frac{1}{\sqrt{2\pi}}e^{ikx}$ satisfy
@@ -643,7 +647,9 @@
     <figure>
       <img src="../images/dirac_delta_limit_black.png" alt="Convergence of the finite-interval integral to the Dirac delta distribution" />
       <figcaption>
-        <strong>Convergence of $I_a(q)$ to the Dirac Delta Distribution $2\pi\,\delta(q)$:</strong> This figure shows how the finite-interval integral $I_a(q) = \frac{2\sin(qa)}{q}$ approaches $2\pi\,\delta(q)$ as $a \to \infty$. On the left, when $a$ increases from $1$ to $8$, the central peak height $I_a(0) = 2a$ grows rapidly, while the first zeros at $q = \pm\pi/a$ move closer to $q = 0$ (the arrow points to the $a = 1$ case at $q = \pi$). Despite this shape change, the total area under every curve remains fixed at $2\pi$, and the rapid oscillations for $q \neq 0$ cancel out inside an integral. On the right, the limit $a \to \infty$ produces an infinitely narrow, infinitely tall spike at $q = 0$ with total area $2\pi$, which represents the Dirac delta distribution $2\pi\,\delta(q)$.
+        <strong>Figure: Convergence of $I_a(q)$ to the Dirac Delta Distribution $2\pi\,\delta(q)$</strong><br />
+        <strong>Figure Description:</strong><br />
+        This figure shows how the finite-interval integral $I_a(q) = \frac{2\sin(qa)}{q}$ approaches $2\pi\,\delta(q)$ as $a \to \infty$. On the left, when $a$ increases from $1$ to $8$, the central peak height $I_a(0) = 2a$ grows rapidly, while the first zeros at $q = \pm\pi/a$ move closer to $q = 0$ (the arrow points to the $a = 1$ case at $q = \pi$). Despite this shape change, the total area under every curve remains fixed at $2\pi$, and the rapid oscillations for $q \neq 0$ cancel out inside an integral. On the right, the limit $a \to \infty$ produces an infinitely narrow, infinitely tall spike at $q = 0$ with total area $2\pi$, which represents the Dirac delta distribution $2\pi\,\delta(q)$.
       </figcaption>
     </figure>
 
@@ -667,7 +673,7 @@
       $$= \frac{1}{2\pi} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \psi(x') e^{ik(x - x')}\,dx'\,dk.$$
     </div>
     <p>
-      We exchange the order of integration, and because $\psi(x')$ does not depend on $k$, we pull it outside the $k$-integral:
+      Because $\psi(x')$ does not depend on $k$, we pull it outside the $k$-integral:
     </p>
     <div class="eq-block">
       $$= \int_{-\infty}^{\infty} \psi(x') \left[\frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ik(x - x')}\,dk\right] dx'.$$
@@ -693,7 +699,7 @@
       The third fundamental result of the Fourier transform is <strong>Parseval's theorem</strong> (also called Plancherel's theorem in the continuous domain):
     </p>
     <div class="eq-highlight">
-      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-\infty}^{\infty} |\varphi(k)|^2\,dk.$$
+      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-\infty}^{\infty} |\varphi(k)|^2\,dk$$
     </div>
 
     <p><strong>Probability Conservation in Quantum Mechanics</strong></p>
@@ -710,7 +716,10 @@
       $$\langle \psi | \psi \rangle = \sum_{n} |c_n|^2.$$
     </div>
     <p>
-      Because this squared length is an intrinsic property of $|\psi\rangle$, it remains the same no matter which orthonormal basis we choose. In the continuous extension of Section 1, the discrete sum $\sum_n |c_n|^2$ corresponds to $\int_{-\infty}^{\infty} |\psi(x)|^2\,dx$ in the position basis and to $\int_{-\infty}^{\infty} |\varphi(k)|^2\,dk$ in the wavenumber basis. Parseval's theorem confirms that the symmetric Fourier transform (with $\frac{1}{\sqrt{2\pi}}$ in both transforms) <span class="highlight-term">preserves this total norm with no extra scale factor&mdash;the defining property of a unitary transformation on continuous function space</span>.
+      Because this squared length is an intrinsic property of $|\psi\rangle$, it remains the same no matter which orthonormal basis we choose. In the continuous extension of Section 1, the discrete sum $\sum_n |c_n|^2$ corresponds to $\int_{-\infty}^{\infty} |\psi(x)|^2\,dx$ in the position basis and to $\int_{-\infty}^{\infty} |\varphi(k)|^2\,dk$ in the wavenumber basis.
+    </p>
+    <p>
+      Parseval's theorem confirms that the symmetric Fourier transform (with $\frac{1}{\sqrt{2\pi}}$ in both transforms) <span class="highlight-term">preserves this total norm with no extra scale factor&mdash;the defining property of a unitary transformation on continuous function space</span>.
     </p>
 
     <p><strong>Proof of Parseval's Theorem</strong></p>
@@ -730,13 +739,7 @@
     <p>Here, we used $(e^{ik'x})^* = e^{-ik'x}$ because both $k'$ and $x$ are real.</p>
     <p>We substitute both expressions into the position-space integral:</p>
     <div class="eq-block">
-      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \int_{-\infty}^{\infty} \left[\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi^*(k') e^{-ik'x}\,dk'\right] \left[\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \varphi(k) e^{ikx}\,dk\right] dx.$$
-    </div>
-    <p>
-      Next, we multiply the two prefactors, $\frac{1}{\sqrt{2\pi}} \cdot \frac{1}{\sqrt{2\pi}} = \frac{1}{2\pi}$, and combine the two exponentials, $e^{-ik'x} e^{ikx} = e^{i(k - k')x}$:
-    </p>
-    <div class="eq-block">
-      $$= \frac{1}{2\pi} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \varphi^*(k')\varphi(k) e^{i(k - k')x}\,dk'\,dk\,dx.$$
+      $$\int_{-\infty}^{\infty} |\psi(x)|^2\,dx = \frac{1}{2\pi} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \varphi^*(k')\varphi(k) e^{i(k - k')x}\,dk'\,dk\,dx.$$
     </div>
     <p>
       We now exchange the order of integration so that we evaluate the $x$-integral first. Because $\varphi^*(k')$ and $\varphi(k)$ do not depend on $x$, we pull them outside the $x$-integral:
@@ -745,7 +748,7 @@
       $$= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \varphi^*(k')\varphi(k) \left[\frac{1}{2\pi} \int_{-\infty}^{\infty} e^{i(k - k')x}\,dx\right] dk'\,dk.$$
     </div>
     <p>
-      We apply the continuous orthogonality relation from Section 3.1, $\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\delta(k - k')$. The factor $\frac{1}{2\pi}$ cancels with $2\pi$, leaving $\delta(k - k')$:
+      We apply the continuous orthogonality relation from Section 3.1, $\int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\,\delta(k - k')$. The factor $\frac{1}{2\pi}$ cancels with $2\pi$, leaving $\delta(k - k')$:
     </p>
     <div class="eq-block">
       $$= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \varphi^*(k')\varphi(k)\delta(k - k')\,dk'\,dk.$$
@@ -753,9 +756,6 @@
     <p>
       Finally, we evaluate the inner $k'$-integral first. Applying the even symmetry $\delta(k - k') = \delta(k' - k)$ and the fundamental integral property with respect to $k'$ yields $\varphi^*(k)$:
     </p>
-    <div class="eq-block">
-      $$= \int_{-\infty}^{\infty} \left[\int_{-\infty}^{\infty} \varphi^*(k')\delta(k' - k)\,dk'\right] \varphi(k)\,dk$$
-    </div>
     <div class="eq-highlight">
       $$= \int_{-\infty}^{\infty} \varphi^*(k)\varphi(k)\,dk = \int_{-\infty}^{\infty} |\varphi(k)|^2\,dk.$$
     </div>
